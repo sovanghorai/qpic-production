@@ -58,22 +58,22 @@ export default function About() {
       {/* MEET OUR TEAM */}
       <section className="section">
         <div className="container">
+          <div className="about-team__badge-wrapper">
           <div className="eyebrow-pill about-team__badge reveal">
-            <h2 className="section-title solid" style={{ fontSize: 'clamp(1.75rem, 3.5vw, 3rem)' }}>
+            <h2
+              className="section-title solid"
+              style={{ fontSize: 'clamp(1.75rem, 3.5vw, 3rem)' }}
+            >
               Meet our Team QPIC
             </h2>
           </div>
+        </div>
 
           <div className="about-team__grid reveal">
             {team.map((member, i) => (
               <div className="team-card" key={i}>
                 <img src={personPhoto} alt={member.name} className="team-card__img" loading="lazy" />
                 <div className="team-card__overlay">
-                  <div className="team-card__socials">
-                    <span>Socials</span>
-                    <img src={icons.linkedin} alt="LinkedIn" />
-                    <img src={icons.instagram} alt="Instagram" />
-                  </div>
                   <div className="team-card__meta">
                     <p className="team-card__name">
                       {member.name}
@@ -84,6 +84,11 @@ export default function About() {
                       <br />
                       {member.roleLine2}
                     </p>
+                  </div>
+                  <div className="team-card__socials">
+                    <span>Socials</span>
+                    <img src={icons.linkedin} alt="LinkedIn" />
+                    <img src={icons.instagram} alt="Instagram" />
                   </div>
                 </div>
               </div>
@@ -105,11 +110,25 @@ export default function About() {
       {/* TRUSTED BRANDS */}
       <section className="section">
         <div className="container">
-          <h2 className="section-title reveal" style={{ marginBottom: 48 }}>Our Trusted Brands</h2>
+          <h2 className="section-title reveal" style={{ marginBottom: 48 }}>
+            Our Trusted Brands
+          </h2>
 
-          <div className="brand-panel reveal">
+          <div
+            className="brand-panel reveal"
+            onPointerMove={(event) => {
+              const rect = event.currentTarget.getBoundingClientRect();
+
+              const x = ((event.clientX - rect.left) / rect.width) * 100;
+              const y = ((event.clientY - rect.top) / rect.height) * 100;
+
+              event.currentTarget.style.setProperty('--pointer-x', `${x}%`);
+              event.currentTarget.style.setProperty('--pointer-y', `${y}%`);
+            }}
+          >
             <div className="brand-panel__blob brand-panel__blob--red" />
             <div className="brand-panel__blob brand-panel__blob--blue" />
+
             <div className="brand-grid">
               {brandLogos.map((logo, i) => (
                 <div className="brand-grid__cell" key={i}>
@@ -120,18 +139,22 @@ export default function About() {
           </div>
 
           <p className="body-copy about-industries reveal">
-            At QPic, we've had the privilege of partnering with brands across a <strong>wide range of industries</strong>,
-            each with its own unique challenges, audiences, and goals. From fashion, jewellery, hospitality, real
-            estate, healthcare, education, and automotive to lifestyle, technology, FMCG, e-commerce, and personal
-            brands, our experience spans diverse markets and business models.
+            At QPic, we've had the privilege of partnering with brands across a
+            <strong> wide range of industries</strong>, each with its own unique
+            challenges, audiences, and goals. From fashion, jewellery, hospitality,
+            real estate, healthcare, education, and automotive to lifestyle,
+            technology, FMCG, e-commerce, and personal brands, our experience spans
+            diverse markets and business models.
             <br /><br />
-            Working across multiple niches has given us the ability to adapt quickly, understand different consumer
-            behaviors, and create tailored strategies that resonate with the right audience. Every project is
-            approached with fresh thinking, industry-specific insights, and a commitment to delivering creative
-            solutions that drive measurable results.
+            Working across multiple niches has given us the ability to adapt quickly,
+            understand different consumer behaviors, and create tailored strategies
+            that resonate with the right audience. Every project is approached with
+            fresh thinking, industry-specific insights, and a commitment to delivering
+            creative solutions that drive measurable results.
             <br /><br />
-            No matter the industry, our focus remains the same—building impactful brand experiences through
-            exceptional storytelling, premium production, and performance-driven marketing.
+            No matter the industry, our focus remains the same—building impactful
+            brand experiences through exceptional storytelling, premium production,
+            and performance-driven marketing.
           </p>
         </div>
       </section>

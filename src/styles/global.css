@@ -57,10 +57,10 @@ ul { list-style: none; }
   align-items: center;
   justify-content: center;
   border: 8px solid var(--color-white);
-  border-radius: 25px;
+  border-radius: 30px;
   box-shadow: var(--shadow-soft);
   background: var(--color-bg);
-  padding: 12px 40px;
+  padding: 6px 20px;
   position: relative;
 }
 
@@ -69,7 +69,7 @@ ul { list-style: none; }
   font-weight: 800;
   color: var(--color-heading-muted);
   text-align: center;
-  font-size: var(--fs-xl);
+  font-size: var(--fs-xxl);
   line-height: 1.15;
 }
 
@@ -92,6 +92,7 @@ ul { list-style: none; }
   background: var(--color-glass-white);
   border: 10px solid var(--color-white);
   border-radius: var(--radius-xl);
+  corner-shape: superellipse(1.6);
   box-shadow: var(--shadow-soft);
   position: relative;
 }
@@ -133,7 +134,7 @@ ul { list-style: none; }
   background: rgba(253, 253, 253, 0.1);
   border: 3px solid var(--color-white);
   border-radius: 18px;
-  padding: 14px 24px;
+  padding: 4px 24px;
   font-family: var(--font-accent);
   font-weight: 700;
   font-size: 1.15rem;
@@ -175,7 +176,7 @@ ul { list-style: none; }
   border: 6px solid var(--color-white);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-soft);
-  padding: 18px 0;
+  padding: 6px 0;
 }
 
 .marquee-track {
@@ -184,7 +185,7 @@ ul { list-style: none; }
   gap: 40px;
   white-space: nowrap;
   animation: marquee 30s linear infinite;
-  font-size: 1.3rem;
+  font-size: 2rem;
   color: var(--color-heading-muted);
   padding: 0 20px;
 }
@@ -201,8 +202,11 @@ ul { list-style: none; }
   .marquee-ribbon {
     padding: 10px 0;
   }
+  .marquee-track {
+    font-size: 1.2rem;
+  }
   .btn-pill-light {
-    padding: 10px 18px;
+    padding: 2px 10px;
   }
   
 }

@@ -195,38 +195,9 @@
 
 .navbar__link {
   position: relative;
-
-  z-index: 1;
-
-  display: inline-flex;
-
-  align-items: center;
+  min-width: 120px;
   justify-content: center;
-
-  /*
-   * IMPORTANT:
-   * Same item dimensions whether active/inactive.
-   *
-   * This stops the navbar from jumping.
-   */
-  min-height: 48px;
-
   padding: 14px 18px;
-
-  border-radius: 14px;
-
-  font-family: var(--font-display);
-
-  font-weight: 700;
-
-  font-size: 1rem;
-
-  color: var(--color-black);
-
-  white-space: nowrap;
-
-  transition:
-    color 0.25s ease;
 }
 
 
@@ -244,31 +215,17 @@
 ===================================================== */
 
 .navbar__icon-space {
-  /*
-   * Always reserve icon space.
-   *
-   * Icon itself is hidden when inactive.
-   */
-  display: flex;
-
-  align-items: center;
-  justify-content: center;
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%) translateX(-5px);
 
   width: 22px;
   height: 22px;
-
-  margin-right: 9px;
-
-  flex-shrink: 0;
+  margin: 0;
 
   opacity: 0;
-
-  transform: translateX(-5px);
-
-  transition:
-    opacity 0.25s ease,
-    transform 0.4s
-      cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
 }
 
 
@@ -304,10 +261,18 @@
    TEXT
 ===================================================== */
 
-.navbar__link-text {
-  display: inline-block;
+.navbar__link--active .navbar__icon-space {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
 
-  white-space: nowrap;
+/* Keep text centered independently of icon */
+.navbar__link-text {
+  display: block;
+  width: 100%;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 700;
 }
 
 

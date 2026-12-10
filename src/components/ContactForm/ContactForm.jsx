@@ -1,18 +1,46 @@
+
 import { useState } from 'react'
 import './ContactForm.css'
 
+import callIcon from '../../assets/common/icons/CALL.svg'
+import locationIcon from '../../assets/common/icons/LOCATION.svg'
+import mailIcon from '../../assets/common/icons/MAIL.svg'
+import locationSecondaryIcon from '../../assets/common/icons/LOACRION_SECONDARY.svg'
+
 const contactDetails = [
-  { icon: '📞', label: 'Call us', value: '+91 1234567890' },
-  { icon: '✉️', label: 'Mail Address', value: 'info@qpicproductions.com' },
-  { icon: '📍', label: 'Google Map Address', value: 'Under Hotel Alexa, QPIC Productions...' },
+  {
+    icon: callIcon,
+    label: 'Call us',
+    value: '+91 1234567890',
+  },
+  {
+    icon: mailIcon,
+    label: 'Mail Address',
+    value: 'info@qpicproductions.com',
+  },
+  {
+    icon: locationIcon,
+    label: 'Google Map Address',
+    value: 'Under Hotel Alexa, Qpic production...',
+  },
 ]
 
 export default function ContactForm({ variant = 'section', onClose }) {
-  const [form, setForm] = useState({ name: '', mobile: '', email: '', social: '', message: '' })
+  const [form, setForm] = useState({
+    name: '',
+    mobile: '',
+    email: '',
+    social: '',
+    message: '',
+  })
+
   const [submitted, setSubmitted] = useState(false)
 
   const handleChange = (e) => {
-    setForm((f) => ({ ...f, [e.target.name]: e.target.value }))
+    setForm((prev) => ({
+      ...prev,
+      [e.target.name]: e.target.value,
+    }))
   }
 
   const handleSubmit = (e) => {
@@ -21,38 +49,79 @@ export default function ContactForm({ variant = 'section', onClose }) {
   }
 
   return (
-    <div className={`contact-form ${variant === 'popup' ? 'contact-form--popup' : ''}`}>
+    <div
+      className={`contact-form ${
+        variant === 'popup' ? 'contact-form--popup' : ''
+      }`}
+    >
       {variant === 'popup' && (
-        <button className="contact-form__close" onClick={onClose} aria-label="Close contact form">
+        <button
+          type="button"
+          className="contact-form__close"
+          onClick={onClose}
+          aria-label="Close contact form"
+        >
           ✕
         </button>
       )}
 
+      {/* LEFT SECTION */}
       <div className="contact-form__left">
+
         <div className="contact-form__badge">
-          <span className="contact-form__badge-icon">✉️</span>
+          <span className="contact-form__badge-icon">
+            <img src={mailIcon} alt="" />
+          </span>
           Contact
         </div>
-        <h3 className="contact-form__title">Get in touch</h3>
-        <p className="contact-form__subtitle">
-          Have questions or ready to transform your business with super performance...
-        </p>
 
+        <div className="contact-form__heading">
+          <h3 className="contact-form__title">Get in touch</h3>
+
+          <p className="contact-form__subtitle">
+            Have questions or ready to transform your
+            business with super performance...
+          </p>
+        </div>
+
+        {/* CONTACT DETAILS */}
         <ul className="contact-form__details">
           {contactDetails.map((item) => (
             <li key={item.label} className="contact-form__detail">
-              <span className="contact-form__detail-icon">{item.icon}</span>
-              <div>
-                <p className="contact-form__detail-label">{item.label}</p>
-                <p className="contact-form__detail-value">{item.value}</p>
+
+              {/* LEFT ICON - Original SVG */}
+              <img
+                src={item.icon}
+                alt={item.label}
+                className="contact-form__detail-icon"
+              />
+
+              <div className="contact-form__detail-content">
+                <p className="contact-form__detail-label">
+                  {item.label}
+                </p>
+
+                <p className="contact-form__detail-value">
+                  {item.value}
+                </p>
               </div>
-              <span className="contact-form__detail-arrow">↗</span>
+
+              {/* RIGHT ICON - Location Secondary SVG */}
+              <img
+                src={locationSecondaryIcon}
+                alt=""
+                aria-hidden="true"
+                className="contact-form__detail-arrow"
+              />
+
             </li>
           ))}
         </ul>
       </div>
 
+      {/* RIGHT SECTION */}
       <form className="contact-form__right" onSubmit={handleSubmit}>
+
         <input
           className="contact-form__input"
           type="text"
@@ -62,6 +131,7 @@ export default function ContactForm({ variant = 'section', onClose }) {
           onChange={handleChange}
           required
         />
+
         <div className="contact-form__row">
           <input
             className="contact-form__input"
@@ -72,6 +142,7 @@ export default function ContactForm({ variant = 'section', onClose }) {
             onChange={handleChange}
             required
           />
+
           <input
             className="contact-form__input"
             type="email"
@@ -82,6 +153,7 @@ export default function ContactForm({ variant = 'section', onClose }) {
             required
           />
         </div>
+
         <input
           className="contact-form__input"
           type="text"
@@ -90,6 +162,7 @@ export default function ContactForm({ variant = 'section', onClose }) {
           value={form.social}
           onChange={handleChange}
         />
+
         <textarea
           className="contact-form__input contact-form__textarea"
           name="message"
@@ -98,9 +171,11 @@ export default function ContactForm({ variant = 'section', onClose }) {
           value={form.message}
           onChange={handleChange}
         />
+
         <button className="contact-form__submit" type="submit">
           {submitted ? 'Thank you!' : 'Submit'}
         </button>
+
       </form>
     </div>
   )

@@ -93,6 +93,7 @@
   background: var(--color-glass-white);
   border: 10px solid var(--color-white);
   border-radius: var(--radius-xl);
+  corner-shape: superellipse(1.6);
   box-shadow: var(--shadow-soft);
   padding: clamp(22px, 5vw, 28px);
   display: flex;
@@ -119,6 +120,7 @@
   width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
+  corner-shape: superellipse(1.6);
 }
 
 .service-showcase__media video {
@@ -134,8 +136,8 @@
 }
 
 .service-showcase__cta-icon {
-  width: 22px;
-  height: 22px;
+  width: 42px;
+  height: 42px;
 }
 
 .home-portrait {
@@ -162,9 +164,22 @@
 }
 
 .home-contact__badge {
-  display: flex;
-  margin: 0 auto 40px;
-  width: fit-content;
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
+  width: fit-content !important;
+  max-width: calc(100% - 30px);
+  margin-left: auto !important;
+  margin-right: auto !important;
+  color: var(--color-heading-muted);
+  margin-bottom: 40px;
+  padding: 12px 35px;
+  box-sizing: border-box;
+}
+
+.home-contact__badge .section-title {
+  margin: 0;
+  text-align: center;
 }
 
 @media (max-width: 767px) {
