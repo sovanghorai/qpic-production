@@ -54,34 +54,55 @@ const carouselCards = [
 // Repeated to fill the ring, matching the Figma's ~19 hand-placed instances
 const ringCards = Array.from({ length: 19 }, (_, i) => carouselCards[i % carouselCards.length])
 
-const services = [
+export const services = [
   {
-    title: '✦  Client Shoot',
-    desc: 'From products and services to founders and teams, we execute professional client shoots tailored for advertising, social media, websites, and digital campaigns. Every frame is crafted to communicate your brand with clarity, quality, and impact.',
+    title: 'Client Shoot',
+    desc: [
+      'From products and services to founders and teams, we execute professional client shoots tailored for advertising, social media, websites, and digital campaigns.',
+      'Every frame is crafted to communicate your brand with clarity, quality, and impact.',
+    ],
   },
   {
-    title: '✦  Music Shoot',
-    desc: 'Turn sound into a visual experience. At QPIC Productions, we create cinematic music videos with compelling storytelling, creative direction, and high-end production quality. Every frame is designed to amplify your music and bring your artistic vision to life.',
+    title: 'Music Shoot',
+    desc: [
+      'Turn sound into a visual experience. At QPIC Productions, we create cinematic music videos with compelling storytelling, creative direction, and high-end production quality.',
+      'Every frame is designed to amplify your music and bring your artistic vision to life.',
+    ],
   },
   {
-    title: '✦  Short Film Shoot',
-    desc: 'Every story deserves to be told with purpose. At QPIC Productions, we create cinematic short films that blend compelling storytelling with high-end visuals and emotional depth, from concept development to final production.',
+    title: 'Short Film Shoot',
+    desc: [
+      'Every story deserves to be told with purpose. At QPIC Productions, we create cinematic short films that blend compelling storytelling with high-end visuals and emotional depth.',
+      'From concept development to final production, every frame is crafted to captivate audiences and leave a lasting impact.',
+    ],
   },
   {
-    title: '✦  Podcast Shoot',
-    desc: 'Professional podcasts deserve a professional production. At QPIC Productions, we deliver high-quality podcast shoots with cinematic multi-camera setups, crystal-clear audio, and refined lighting, ready for every platform.',
+    title: 'Podcast Shoot',
+    desc: [
+      'Professional podcasts deserve a professional production. At QPIC Productions, we deliver high-quality podcast shoots with cinematic multi-camera setups.',
+      'With crystal-clear audio and refined lighting, every episode is ready for every platform.',
+    ],
   },
   {
-    title: '✦  Event Shoot',
-    desc: 'Every event tells a story worth remembering. At QPIC Productions, we capture conferences, launches, celebrations, and live experiences with cinematic precision — from candid moments to grand highlights.',
+    title: 'Event Shoot',
+    desc: [
+      'Every event tells a story worth remembering. At QPIC Productions, we capture conferences, launches, celebrations, and live experiences with cinematic precision.',
+      'From candid moments to grand highlights, we make sure the story is told.',
+    ],
   },
   {
-    title: '✦  UGC Model Shoot',
-    desc: "Authenticity drives engagement, and that's exactly what our UGC model shoots deliver. We create natural, relatable, and high-converting content with carefully selected creators tailored to your brand.",
+    title: 'UGC Model Shoot',
+    desc: [
+      "Authenticity drives engagement, and that's exactly what our UGC model shoots deliver.",
+      'We create natural, relatable, and high-converting content with carefully selected creators tailored to your brand.',
+    ],
   },
   {
-    title: '✦  Product Shoot',
-    desc: 'A great product deserves exceptional presentation. At QPIC Productions, we create premium product photography and cinematic product films that highlight every detail, texture, and feature with precision.',
+    title: 'Product Shoot',
+    desc: [
+      'A great product deserves exceptional presentation.',
+      'At QPIC Productions, we create premium product photography and cinematic product films that highlight every detail, texture, and feature with precision.',
+    ],
   },
 ]
 
@@ -267,34 +288,28 @@ export default function Productions() {
       {/* SERVICES OFFERED */}
       <section className="section" id="services">
         <div className="container">
-          <h2
-            className="section-title reveal"
-            style={{
-              color: '#fff',
-              marginBottom: 48,
-            }}
-          >
+          <h2 className="section-title reveal" style={{ color: '#fff', marginBottom: 48 }}>
             Services Offered
           </h2>
 
           <div className="prod-services">
             {services.map((service, i) => (
               <article
-                className={`prod-service-row reveal ${
-                  i % 2 === 1 ? 'prod-service-row--reverse' : ''
-                }`}
+                className={`prod-service-row reveal ${i % 2 === 1 ? 'prod-service-row--reverse' : ''}`}
                 key={service.title}
               >
-                {/* Service description */}
                 <div className="prod-service-row__text">
-                  <h3>{service.title}</h3>
-                  <p>{service.desc}</p>
+                  <h3>
+                    <span aria-hidden="true">✦</span>
+                    {service.title}
+                  </h3>
+                  {service.desc.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
                 </div>
 
-                {/* Service video */}
                 <div className="prod-service-row__video">
                   <video
-                    key={serviceVideos[i % serviceVideos.length]}
                     src={serviceVideos[i % serviceVideos.length]}
                     className="prod-service-row__media"
                     autoPlay

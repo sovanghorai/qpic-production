@@ -1,26 +1,35 @@
-/* Production page is dark-themed, unlike the light Home/About/Media pages —
-   scoped entirely to .production so nothing else is affected. */
+/* ========== PAGE ========== */
 .production {
   background: #0f1014;
   color: #fff;
 }
 
-/* ===== Hero — full-bleed, edge-to-edge, pulled up behind the transparent
-   sticky navbar (same nav-overlay technique as Home/Media). No padding,
-   no max-width, no rounded corners — the video itself touches the top,
-   left and right edges of the viewport exactly like Figma's full-width
-   1920px HERO SECTION / SCREEN blocks. ===== */
+@media (max-width: 768px) {
+  .production .container {
+    width: 100%;
+    max-width: 100%;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .production .container {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
+
+/* ========== HERO ========== */
 .prod-hero {
   position: relative;
   z-index: 1;
   margin: var(--nav-overlay, -136px) 0 0 0;
   width: 100%;
   overflow: hidden;
-  line-height: 0; /* removes the few px of inline-video whitespace gap */
+  line-height: 0;
 }
 
-/* The Hero video itself — plays its own baked-in text/animation, so this
-   is just a full-bleed video with no overlay content. */
 .prod-hero__video {
   display: block;
   width: 100%;
@@ -28,16 +37,10 @@
   object-fit: cover;
 }
 
-/* Video section directly below Hero — also full-bleed/edge-to-edge and
-   flush against the Hero above it, matching Figma's SCREEN block (1920 x
-   920, no rounded corners, no side margins). A fully separate section
-   from the Hero, with its own independent data. */
 .prod-featured-section {
   width: 100%;
 }
 
-/* Ambient orbiting blob behind the hero — verified: rotate 0→-180→0, 20s
-   boomerang, cubic-bezier(.5,0,.5,1) */
 .prod-blob {
   position: absolute;
   width: 700px;
@@ -52,15 +55,49 @@
 }
 
 @keyframes prod-blob-orbit {
-  0%   { transform: rotate(0deg) translateX(0); }
-  20%  { transform: rotate(-180deg) translateX(6%); }
-  40%  { transform: rotate(0deg) translateX(0); }
-  100% { transform: rotate(0deg) translateX(0); }
+  0% {
+    transform: rotate(0deg) translateX(0);
+  }
+
+  20% {
+    transform: rotate(-180deg) translateX(6%);
+  }
+
+  40%,
+  100% {
+    transform: rotate(0deg) translateX(0);
+  }
 }
 
-/* ===== Intro + text marquee ===== */
+@media (max-width: 1199px) {
+  .prod-hero {
+    margin-top: var(--nav-overlay-tablet, -116px);
+  }
+}
+
+@media (max-width: 768px) {
+  .prod-hero {
+    padding: 48px 0 36px;
+  }
+
+  .prod-hero h1 {
+    font-size: clamp(2rem, 8vw, 3rem);
+    line-height: 1.15;
+  }
+}
+
+@media (max-width: 480px) {
+  .prod-hero {
+    padding: 36px 0 0;
+  }
+
+  .prod-hero h1 {
+    font-size: 2rem;
+  }
+}
+
+/* ========== INTRO AND RIBBON ========== */
 .prod-intro {
-  /* padding-top: clamp(32px, 5vw, 80px); */
   text-align: center;
 }
 
@@ -78,8 +115,6 @@
   line-height: 1.1;
 }
 
-/* Text ribbon — verified: this one is a boomerang scroll (scrolls then
-   reverses), not a one-direction loop like the other pages' marquees */
 .prod-ribbon {
   overflow: hidden;
   background: linear-gradient(90deg, rgba(64, 0, 255, 0.1), rgba(153, 45, 45, 0.1));
@@ -90,24 +125,24 @@
   display: flex;
   width: max-content;
   white-space: nowrap;
+  color: #fff;
   font-family: var(--font-display);
   font-size: clamp(1.1rem, 1.8vw, 1.9rem);
-  color: #fff;
   animation: prod-ribbon-scroll 20s linear infinite alternate;
 }
 
 @keyframes prod-ribbon-scroll {
-  0%     { transform: translateX(0); }
-  99.99% { transform: translateX(-33%); }
-  100%   { transform: translateX(-33%); }
+  0% {
+    transform: translateX(0);
+  }
+
+  99.99%,
+  100% {
+    transform: translateX(-33%);
+  }
 }
 
-/* ===== Explore Services — circular carousel =====
-   Verified prototype: a large ring of cards rotates -16.25° after a brief
-   hold, then holds, then reverses (boomerang), on the same 20s cycle. Card
-   positions are computed in JS (evenly spaced around the circle) rather
-   than hardcoded per-card, since the source file lays out ~19 repeated
-   card instances by hand at fixed pixel offsets. */
+/* ========== EXPLORE SERVICES CAROUSEL ========== */
 .prod-carousel {
   position: relative;
   width: min(1872px, 96vw);
@@ -145,10 +180,16 @@
 }
 
 @keyframes prod-ring-step {
-  0%     { transform: translate(-50%, 0) rotate(0deg); }
-  13.75% { transform: translate(-50%, 0) rotate(0deg); }
-  15%    { transform: translate(-50%, 0) rotate(-16.25deg); }
-  100%   { transform: translate(-50%, 0) rotate(-16.25deg); }
+
+  0%,
+  13.75% {
+    transform: translate(-50%, 0) rotate(0deg);
+  }
+
+  15%,
+  100% {
+    transform: translate(-50%, 0) rotate(-16.25deg);
+  }
 }
 
 .prod-carousel__card {
@@ -226,11 +267,19 @@
   opacity: 0.8;
 }
 
+@media (max-width: 1199px) {
+  .prod-carousel__card {
+    width: 22%;
+  }
+}
 
-/* ==========================================
-   SERVICES OFFERED
-========================================== */
+@media (max-width: 767px) {
+  .prod-carousel__card {
+    width: 32%;
+  }
+}
 
+/* ========== SERVICES OFFERED ========== */
 .prod-services {
   display: flex;
   flex-direction: column;
@@ -239,99 +288,119 @@
   margin: 0 auto;
 }
 
-/* Service row */
-
 .prod-service-row {
   display: flex;
   align-items: stretch;
   gap: 24px;
-
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 90px;
   padding: 24px;
-
   min-height: 355px;
+  border-radius: 70px;
 }
-
-/* Alternate rows */
 
 .prod-service-row--reverse {
   flex-direction: row-reverse;
 }
 
-/* Text panel */
+
+.prod-service-row,
+.prod-service-row__text {
+  position: relative;
+  isolation: isolate;
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  backdrop-filter: blur(24px) saturate(140%);
+}
+
+.prod-service-row {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .11) 55%, rgba(255, 255, 255, .08));
+  box-shadow:
+    inset 0 0 32px rgba(255, 255, 255, .04),
+    0 20px 50px rgba(0, 0, 0, .25);
+}
+
+.prod-service-row__text {
+  background: radial-gradient(120% 100% at 50% 50%, rgba(255, 255, 255, .11), rgba(255, 255, 255, .07));
+  box-shadow:
+    inset 0 0 36px rgba(255, 255, 255, .07),
+    0 8px 30px rgba(0, 0, 0, .18);
+}
+
+.prod-service-row::before,
+.prod-service-row__text::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  corner-shape: inherit;
+  background: linear-gradient(170deg,
+      rgba(255, 255, 255, .55) 0%,
+      rgba(255, 255, 255, .14) 22%,
+      rgba(255, 255, 255, .04) 55%,
+      rgba(255, 255, 255, .14) 80%,
+      rgba(255, 255, 255, .45) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
 
 .prod-service-row__text {
   flex: 1.5;
   min-width: 0;
-
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 50px;
-
+  border-radius: 46px;
   padding: clamp(24px, 2.5vw, 40px);
-
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 24px;
+  /* space between title and paragraphs */
 }
 
 .prod-service-row__text h3 {
+  display: flex;
+  align-items: center;
+  gap: .5em;
   margin: 0;
-
   font-family: var(--font-accent);
   font-weight: 700;
   font-size: clamp(1.5rem, 3vw, 3rem);
-
   line-height: 1.2;
   color: #fff;
 }
 
 .prod-service-row__text p {
   margin: 0;
-
   font-family: var(--font-accent);
   font-weight: 500;
   font-size: clamp(0.95rem, 1.25vw, 1.25rem);
-
-  line-height: 1.5;
-  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.4;
+  color: rgba(255, 255, 255, .9);
 }
 
-/* Video container */
 
 .prod-service-row__video {
   position: relative;
   flex: 1;
   min-width: 0;
-
   overflow: hidden;
-  border-radius: 50px;
-
+  border-radius: 46px;
   background: #15151b;
 }
 
-/* Actual MP4 video */
-
 .prod-service-row__media {
   display: block;
-
   width: 100%;
   height: 100%;
-
   min-height: 307px;
-
   object-fit: cover;
-  object-position: center;
-
   border-radius: inherit;
 }
 
-/* ==========================================
-   TABLET & MOBILE
-========================================== */
 
 @media (max-width: 1199px) {
+
   .prod-service-row,
   .prod-service-row--reverse {
     flex-direction: column;
@@ -339,15 +408,14 @@
     gap: 20px;
   }
 
-  .prod-service-row__text {
+  .prod-service-row__text,
+  .prod-service-row__video {
     flex: auto;
     border-radius: 30px;
   }
 
   .prod-service-row__video {
-    flex: auto;
     width: 100%;
-    border-radius: 30px;
   }
 
   .prod-service-row__media {
@@ -385,131 +453,107 @@
   }
 }
 
-/* ===== Our Work — 7 cards, each with a featured-link panel ===== */
+@supports (corner-shape: squircle) {
+  .prod-service-row {
+    corner-shape: squircle;
+    border-radius: 110px;
+  }
 
-/* ==========================================
-   OUR WORK — MAIN WRAPPER
-========================================== */
+  .prod-service-row__text,
+  .prod-service-row__video {
+    border-radius: 55px;
+  }
 
+  @media (max-width: 1199px) {
+    .prod-service-row {
+      border-radius: 64px;
+    }
+
+    .prod-service-row__text,
+    .prod-service-row__video {
+      border-radius: 48px;
+    }
+  }
+}
+
+/* ========== OUR WORK ========== */
 .prod-work {
   display: flex;
   flex-direction: column;
   gap: 32px;
-
   width: min(1704px, calc(100% - 48px));
   max-width: 1704px;
   margin: 0 auto;
 }
 
-/* ==========================================
-   WORK CARD — DESKTOP
-========================================== */
-
 .prod-work-card {
   position: relative;
-
   display: flex;
   flex-direction: row;
   align-items: stretch;
   gap: 24px;
-
   width: 100%;
   min-width: 0;
   box-sizing: border-box;
-
   background: rgba(255, 255, 255, 0.1);
   border-radius: 60px;
   padding: 24px;
-
   overflow: hidden;
 }
 
-/* Alternate cards */
 .prod-work-card--reverse {
   flex-direction: row-reverse;
 }
 
-/* ==========================================
-   BACKGROUND BLOB
-========================================== */
-
 .prod-work-card__blob {
   position: absolute;
   z-index: 0;
-
   width: 60%;
   aspect-ratio: 1;
-
   left: 3%;
   top: -20%;
-
   border-radius: 50%;
-
   filter: blur(80px);
   opacity: 0.35;
-
-  background: radial-gradient(
-    circle,
-    rgba(120, 80, 220, 0.6),
-    transparent 70%
-  );
-
   pointer-events: none;
-
-  animation: prod-blob-orbit
-    20s cubic-bezier(0.5, 0, 0.5, 1)
-    infinite alternate;
+  background: radial-gradient(circle, rgba(120, 80, 220, 0.6), transparent 70%);
+  animation: prod-blob-orbit 20s cubic-bezier(0.5, 0, 0.5, 1) infinite alternate;
 }
 
-/* TEXT PANEL */
-/* TEXT PANEL */
 .prod-work-card__text {
   position: relative;
   z-index: 1;
-
   flex: 1 1 42%;
   min-width: 0;
   min-height: 0;
   box-sizing: border-box;
-
   display: flex;
   flex-direction: column;
   align-items: stretch;
-
-  /* Featured links ko bottom par push karega */
   justify-content: flex-start;
-
   background: rgba(255, 255, 255, 0.1);
   border-radius: 40px;
   overflow: hidden;
 }
 
-/* Title + description */
 .prod-work-card__text-inner {
   padding: clamp(24px, 2.5vw, 40px);
   padding-bottom: 0;
-
-  /* Available space fill karega */
   flex: 1 1 auto;
 }
 
-/* Title */
 .prod-work-card__text-inner h3 {
   margin: 0 0 18px;
-
   font-family: var(--font-accent);
   font-weight: 700;
   font-size: clamp(1.6rem, 2.5vw, 3rem);
   line-height: 1.15;
   color: #fff;
-
   overflow-wrap: anywhere;
 }
 
-/* Description */
 .prod-work-card__text-inner p {
   margin: 0;
-
   font-family: var(--font-accent);
   font-weight: 500;
   font-size: clamp(0.95rem, 1.15vw, 1.2rem);
@@ -517,35 +561,26 @@
   color: rgba(255, 255, 255, 0.85);
 }
 
-/* Featured links */
 .prod-work-card__featured {
   flex: 0 0 auto;
   width: 100%;
   min-width: 0;
   box-sizing: border-box;
-
-  /* Text aur featured panel ke beech flexible space */
   margin-top: auto;
-
   padding: 12px 0 0;
-
   background: rgba(255, 255, 255, 0.1);
   border-radius: 32px;
-
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
-/* Featured links label */
 .prod-work-card__featured-label {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-
   margin: 0;
-
   font-family: var(--font-accent);
   font-weight: 500;
   font-size: 1rem;
@@ -559,17 +594,14 @@
   object-fit: contain;
 }
 
-/* FEATURED LINK BUTTON */
 .prod-work-card__link {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-
   width: 100%;
   min-width: 0;
   box-sizing: border-box;
-
   background: rgba(255, 255, 255, 0.1);
   border-radius: 28px;
   padding: 12px;
@@ -579,7 +611,6 @@
   display: flex;
   align-items: center;
   gap: 12px;
-
   flex: 1 1 auto;
   min-width: 0;
 }
@@ -587,23 +618,19 @@
 .prod-work-card__link-avatar {
   display: block;
   flex: 0 0 auto;
-
   width: 56px;
   height: 56px;
-
   border-radius: 50%;
   object-fit: cover;
 }
 
 .prod-work-card__link-name {
   margin: 0;
-
   font-family: var(--font-accent);
   font-weight: 700;
   font-size: clamp(1rem, 1.4vw, 1.5rem);
   line-height: 1.3;
   color: #fff;
-
   overflow-wrap: anywhere;
 }
 
@@ -617,12 +644,10 @@
 .prod-work-card__link-tag {
   display: inline-flex;
   align-items: center;
-
   font-family: var(--font-accent);
   font-weight: 700;
   font-size: 0.65rem;
   line-height: 1.3;
-
   border-radius: 41px;
   padding: 4px 9px;
   color: #fff;
@@ -640,11 +665,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-
   flex: 0 0 52px;
   width: 52px;
   height: 52px;
-
   border-radius: 50%;
   background: rgba(196, 196, 196, 0.2);
 }
@@ -656,37 +679,21 @@
   object-fit: contain;
 }
 
-/* ==========================================
-   VIDEO CONTAINER
-   FeaturedLinks internals remain unchanged
-========================================== */
-
 .prod-work-card__video {
   position: relative;
   z-index: 1;
-
   flex: 1.3 1 58%;
   min-width: 0;
   align-self: stretch;
-
   box-sizing: border-box;
-
   border-radius: 40px;
   overflow: hidden;
-
   background: rgba(255, 255, 255, 0.1);
-
   padding: 12px;
-
   display: flex;
   align-items: center;
   justify-content: center;
 }
-
-/* ==========================================
-   LAPTOP — 1024px to 1199px
-   Keep video and text side by side
-========================================== */
 
 @media (max-width: 1199px) and (min-width: 769px) {
   .prod-work {
@@ -717,14 +724,14 @@
     margin-bottom: 14px;
   }
 
-  .prod-work-card__text > p {
+  .prod-work-card__text>p {
     font-size: 0.92rem;
     line-height: 1.5;
     margin-bottom: 22px;
   }
 
   .prod-work-card__featured {
-      padding: 12px 0 0;
+    padding: 12px 0 0;
     border-radius: 24px;
   }
 
@@ -760,9 +767,13 @@
   }
 }
 
-/* ==========================================
-   TABLET — 768px and below
-========================================== */
+@media (max-width: 1199px) {
+
+  .prod-work-card,
+  .prod-work-card--reverse {
+    flex-direction: column;
+  }
+}
 
 @media (max-width: 768px) {
   .prod-work {
@@ -770,58 +781,55 @@
     gap: 24px;
   }
 
+  .prod-work-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
   .prod-work-card,
   .prod-work-card--reverse {
     flex-direction: column;
     align-items: stretch;
-
     gap: 14px;
-
     padding: 14px;
     border-radius: 32px;
   }
 
-  /* Video first on tablet/mobile */
-
   .prod-work-card__video {
     order: 0;
-
     flex: none;
     width: 100%;
     min-width: 0;
-
     padding: 8px;
     border-radius: 24px;
   }
 
   .prod-work-card__text {
     order: 1;
-
     flex: none;
     width: 100%;
     min-width: 0;
-
     padding: 24px;
     border-radius: 24px;
+    gap: 0;
   }
 
   .prod-work-card__text h3 {
-    font-size: clamp(1.5rem, 4vw, 2rem);
-    line-height: 1.2;
-
-    margin-bottom: 14px;
+    font-size: clamp(1.15rem, 5vw, 1.4rem);
+    line-height: 1.35;
+    margin: 0 0 14px;
   }
 
-  .prod-work-card__text > p {
+  .prod-work-card__text p {
     font-size: 0.95rem;
-    line-height: 1.6;
-
-    margin-bottom: 22px;
+    line-height: 1.65;
+    margin: 0 0 24px;
   }
 
   .prod-work-card__featured {
-      padding: 18px 0 0;
-
+    margin-top: 0;
+    width: 100%;
+    padding: 18px 0 0;
     border-radius: 24px;
   }
 
@@ -847,10 +855,6 @@
   }
 }
 
-/* ==========================================
-   MOBILE — 480px and below
-========================================== */
-
 @media (max-width: 480px) {
   .prod-work {
     width: calc(100% - 24px);
@@ -875,22 +879,16 @@
   }
 
   .prod-work-card__text h3 {
-    font-size: clamp(1.25rem, 6vw, 1.6rem);
-    line-height: 1.2;
-
-    margin-bottom: 12px;
+    font-size: 1.15rem;
   }
 
-  .prod-work-card__text > p {
+  .prod-work-card__text p {
     font-size: 0.9rem;
     line-height: 1.6;
-
-    margin-bottom: 18px;
   }
 
   .prod-work-card__featured {
-      padding: 12px 0 0;
-
+    padding: 12px 0 0;
     gap: 10px;
     border-radius: 20px;
   }
@@ -945,10 +943,6 @@
   }
 }
 
-/* ==========================================
-   EXTRA SMALL PHONES — 360px and below
-========================================== */
-
 @media (max-width: 360px) {
   .prod-work {
     width: calc(100% - 16px);
@@ -966,17 +960,8 @@
     padding: 16px 12px;
   }
 
-  .prod-work-card__text h3 {
-    font-size: 1.2rem;
-  }
-
-  .prod-work-card__text > p {
-    font-size: 0.85rem;
-    margin-bottom: 16px;
-  }
-
   .prod-work-card__featured {
-      padding: 10px 0 0;
+    padding: 10px 0 0;
   }
 
   .prod-work-card__link-avatar {
@@ -1005,83 +990,8 @@
   }
 }
 
-
-/* ================================
-   PRODUCTION — MOBILE RESPONSIVE
-================================ */
-
-/* Tablet and mobile */
+/* ========== FEATURED LINKS ========== */
 @media (max-width: 768px) {
-  .production .container {
-    width: 100%;
-    max-width: 100%;
-    padding-left: 16px;
-    padding-right: 16px;
-  }
-
-  /* Hero */
-  .prod-hero {
-    padding: 48px 0 36px;
-  }
-
-  .prod-hero h1 {
-    font-size: clamp(2rem, 8vw, 3rem);
-    line-height: 1.15;
-  }
-
-  /* Services */
-  .prod-service-row {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-
-  .prod-service-row__video {
-    width: 100%;
-    min-width: 0;
-  }
-
-  .prod-service-row__media {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-  }
-
-  /* Work cards */
-  .prod-work-grid {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-
-  .prod-work-card {
-    width: 100%;
-    min-width: 0;
-  }
-
-  .prod-work-card__text {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-  }
-
-  .prod-work-card__text h3 {
-    font-size: clamp(1.15rem, 5vw, 1.4rem);
-    line-height: 1.35;
-    margin: 0 0 14px;
-  }
-
-  .prod-work-card__text p {
-    font-size: 0.95rem;
-    line-height: 1.65;
-    margin: 0 0 24px;
-  }
-
-  .prod-work-card__featured {
-    margin-top: 0;
-    width: 100%;
-  }
-
-  /* Featured videos */
   .featured-links {
     grid-template-columns: 1fr;
     gap: 14px;
@@ -1093,7 +1003,8 @@
     aspect-ratio: 16 / 9;
   }
 
-  .featured-links__main video {
+  .featured-links__main video,
+  .featured-links__thumb video {
     display: block;
     width: 100%;
     height: 100%;
@@ -1112,122 +1023,55 @@
     min-width: 0;
     aspect-ratio: 16 / 9;
   }
-
-  .featured-links__thumb video {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  /* Cinematic showcase */
-  .prod-showcase {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    overflow: hidden;
-  }
-
-  .prod-showcase video {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
 }
 
-/* Small phones */
 @media (max-width: 480px) {
-  .production .container {
-    padding-left: 12px;
-    padding-right: 12px;
-  }
-
-  .prod-hero {
-    padding: 36px 0 0px;
-  }
-
-  .prod-hero h1 {
-    font-size: 2rem;
-  }
-
-  .prod-work-card__text h3 {
-    font-size: 1.15rem;
-  }
-
-  .prod-work-card__text p {
-    font-size: 0.9rem;
-    line-height: 1.6;
-  }
-
   .featured-links__thumbs {
     gap: 8px;
   }
 }
 
-/* ==========================================
-   CINEMATIC SHOWCASE VIDEO
-========================================== */
-
+/* ========== CINEMATIC SHOWCASE ========== */
 .prod-showcase {
   position: relative;
-
   width: min(1492px, 92vw);
   margin: 48px auto 0;
-
   aspect-ratio: 480 / 270;
-
   border: 12px solid #9f9f9f;
   border-radius: 50px;
-
   overflow: hidden;
-
   background: #08080d;
-
   box-shadow: var(--shadow-soft);
 }
 
-/* Actual video */
-
 .prod-showcase video {
   display: block;
-
   width: 100%;
   height: 100%;
-
   object-fit: cover;
   object-position: center;
-
   border-radius: inherit;
 }
-
-/* ==========================================
-   TABLET
-========================================== */
 
 @media (max-width: 767px) {
   .prod-showcase {
     width: 94%;
     margin-top: 32px;
-
     border-width: 6px;
     border-radius: 28px;
   }
 }
 
-/* ==========================================
-   SMALL MOBILE
-========================================== */
-
 @media (max-width: 420px) {
   .prod-showcase {
     width: 94%;
     margin-top: 24px;
-
     border-width: 4px;
     border-radius: 20px;
   }
 }
 
+/* ========== TAGLINE AND CONTACT ========== */
 .prod-tagline {
   max-width: 1600px;
   margin: 40px auto 0;
@@ -1250,23 +1094,13 @@
   margin-bottom: 40px;
 }
 
-@media (max-width: 1199px) {
-  .prod-hero {
-     margin-top: var(--nav-overlay-tablet, -116px); 
-    }
-  .prod-service-row, .prod-service-row--reverse,
-  .prod-work-card, .prod-work-card--reverse { flex-direction: column; }
-  .prod-carousel__card { width: 22%; }
-}
-
-@media (max-width: 767px) {
-  .prod-carousel__card { width: 32%; }
-}
-
+/* ========== REDUCED MOTION ========== */
 @media (prefers-reduced-motion: reduce) {
-  .prod-blob, .prod-ribbon__track, .prod-carousel__ring,
+
+  .prod-blob,
+  .prod-ribbon__track,
+  .prod-carousel__ring,
   .prod-work-card__blob {
     animation: none;
   }
 }
- 
