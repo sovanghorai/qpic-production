@@ -95,23 +95,20 @@
   border-radius: var(--radius-md);
   background: var(--color-glass-white);
   box-shadow: var(--shadow-soft);
-  padding: 8px 0;
+  padding: 6px 0;
 }
 
 .media-logo-track {
   display: flex;
   width: max-content;
-  gap: 24px;
+  gap: 10px;
   animation: media-logo-scroll 45s linear infinite;
 }
 
 .media-logo-track img {
-  height: 50px;
+  height: 60px;
   width: 120px;
   object-fit: contain;
-  border-radius: 16px;
-  box-shadow: var(--shadow-soft);
-  opacity: 0.8;
 }
 
 .media-text-ribbon {
@@ -119,7 +116,7 @@
   background: var(--color-glass-white);
   border-radius: 14px;
   box-shadow: var(--shadow-soft);
-  padding: 10px 0;
+  padding: 8px 0;
 }
 
 .media-text-track {
@@ -129,7 +126,7 @@
   animation: media-logo-scroll 45s linear infinite;
   font-family: var(--font-display);
   color: var(--color-heading-muted);
-  font-size: clamp(0.8rem, 2vw, 1.1rem);
+  font-size: clamp(0.8rem, 2vw, 1.3rem);
 }
 
 @keyframes media-logo-scroll {
@@ -163,7 +160,8 @@
   margin: 0 0 2px;
   padding: 8px 22px;
   border: 6px solid var(--color-white);
-  border-radius: 18px;
+  border-radius: var(--radius-lg);
+  corner-shape: superellipse(1.6);
   background: var(--color-glass-white);
   box-shadow: var(--shadow-soft);
   line-height: 1.1;
@@ -171,14 +169,18 @@
 
 .media-service-card {
   width: 100%;
+  min-width: 0;
   box-sizing: border-box;
+
   display: flex;
   flex-direction: row;
-  align-items: center;
+  align-items: stretch;
   gap: clamp(18px, 2vw, 26px);
+
   padding: clamp(8px, 2vw, 12px);
   border: 8px solid var(--color-white);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-xll);
+  corner-shape: superellipse(1.6);
   background: var(--color-glass-white);
   box-shadow: var(--shadow-soft);
 }
@@ -188,58 +190,76 @@
 }
 
 .media-service-card__text {
-  flex: 1 1 auto;
+  flex: 1 1 0;
   min-width: 0;
+  max-width: 100%;
   box-sizing: border-box;
+
   padding: clamp(18px, 2vw, 26px) clamp(20px, 2.5vw, 30px);
+
   border: 6px solid var(--color-white);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-xll);
+  corner-shape: superellipse(1.6);
   background: var(--color-glass-white);
   box-shadow: var(--shadow-soft);
+
   display: flex;
   flex-direction: column;
+  /* justify-content: ; */
   gap: 10px;
+
+  overflow-wrap: anywhere;
 }
 
 .media-service-card__text h3 {
-  margin: 0;
-  font-family: var(--font-accent);
-  font-weight: 700;
-  font-size: clamp(1.35rem, 2vw, 1.8rem);
-  line-height: 1.15;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
+
 .media-service-card__text p {
+  max-width: 100%;
+  min-width: 0;
+
   margin: 0;
-  font-family: var(--font-accent);
-  font-weight: 500;
-  font-size: clamp(0.82rem, 1vw, 1rem);
-  line-height: 1.35;
-  color: #1a1a1a;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  white-space: normal;
 }
 
 .media-service-card__icon {
   position: relative;
-  flex: 0 0 clamp(145px, 16vw, 175px);
-  width: clamp(145px, 16vw, 175px);
-  aspect-ratio: 1;
+
+  flex: 0 0 clamp(145px, 16vw, 220px);
+  width: clamp(145px, 16vw, 220px);
+  min-width: 0;
+
+  align-self: stretch;
   box-sizing: border-box;
-  overflow: hidden;
-  border: 6px solid var(--color-white);
-  border-radius: var(--radius-md);
-  background: var(--color-glass-white);
-  box-shadow: var(--shadow-soft);
+
   display: flex;
   align-items: center;
   justify-content: center;
+
+  overflow: hidden;
+
+  border: none;
+  border-radius: 25px;
+  background: transparent;
+  box-shadow: none;
 }
 
 .media-service-card__icon video {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  border-radius: inherit;
+
+  object-fit: contain;
+  object-position: center;
+
+  border: none;
+  border-radius: 0;
 }
 
 /* ============================================
@@ -267,7 +287,8 @@
   margin: 0 0 2px;
   padding: 8px 22px;
   border: 6px solid var(--color-white);
-  border-radius: 18px;
+  border-radius: var(--radius-lg);
+  corner-shape: superellipse(1.6);
   background: var(--color-glass-white);
   box-shadow: var(--shadow-soft);
   line-height: 1.1;
@@ -276,6 +297,7 @@
 .media-case {
   border: 10px solid var(--color-white);
   border-radius: var(--radius-lg);
+  corner-shape: superellipse(1.6);
   background: var(--color-glass-white);
   box-shadow: var(--shadow-soft);
   padding: clamp(8px, 2vw, 24px);

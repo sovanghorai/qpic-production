@@ -30,10 +30,6 @@ const scrollPhones = [
 ]
 const services = [
   {
-    title: '✦ Social Media Marketing',
-    desc: "At QPIC Media, social media marketing is more than posting content—it's about building influence that drives measurable business growth. We combine audience psychology, data-driven strategy, premium content production, and performance-focused execution to transform brands into industry leaders. Every campaign is designed to increase visibility, strengthen brand authority, and turn attention into loyal customers.",
-  },
-  {
     title: '✦ Performance Marketing',
     desc: 'At QPIC Media, performance marketing is built around one goal—delivering measurable results. We create data-driven campaigns across leading digital platforms, continuously optimizing every ad, audience, and creative to maximize ROI. From generating high-quality leads to scaling profitable sales, our strategies ensure every marketing dollar works harder for your business.',
   },
@@ -48,6 +44,10 @@ const services = [
   {
     title: '✦ UI/UX & Development',
     desc: 'Exceptional digital experiences begin with thoughtful design and flawless execution. At QPIC Media, we blend intuitive UI/UX design with modern web and app development to create fast, responsive, and user-focused digital products that engage users and turn visitors into loyal customers.',
+  },
+  {
+    title: '✦ Social Media Marketing',
+    desc: "At QPIC Media, social media marketing is more than posting content—it's about building influence that drives measurable business growth. We combine audience psychology, data-driven strategy, premium content production, and performance-focused execution to transform brands into industry leaders. Every campaign is designed to increase visibility, strengthen brand authority, and turn attention into loyal customers.",
   },
 ]
 
@@ -93,26 +93,35 @@ export default function Media() {
       </section>
 
       {/* OUR SERVICES */}
-      <section className="" id="services">
+      <section id="services">
         <div className="container">
-          <div className="media-services-panel reveal">
-            <h2 className="section-title reveal">
+          <div className="media-services-panel">
+
+            <h2 className="section-title">
               Our Services
             </h2>
+
             {services.map((service, i) => (
               <article
                 className={`media-service-card ${
-                  i % 2 === 1 ? 'media-service-card--reverse' : ''
+                  i % 2 === 1 ? "media-service-card--reverse" : ""
                 }`}
                 key={service.title}
               >
                 <div className="media-service-card__text">
-                  <h3>{service.title}</h3>
+                  <h1>{service.title}</h1>
                   <p>{service.desc}</p>
                 </div>
 
                 <div className="media-service-card__icon">
-                  <video src={ServiceIcon}  autoPlay loop muted playsInline aria-hidden="true"/>
+                  <video
+                    src={ServiceIcon}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    aria-hidden="true"
+                  />
                 </div>
               </article>
             ))}
