@@ -12,6 +12,7 @@ import mykaa_scroll_2 from '../../assets/media/images/mykaa_scroll.png'
 import sky_scroll_1 from '../../assets/media/images/sky_scroll.png'
 import silver_scroll_1 from '../../assets/media/images/silver_scroll.png'
 import instagramIcon from '../../assets/common/icons/instagram.svg'
+import flowbite_draw from '../../assets/common/icons/flowbite_draw-square-outline.svg'
 import cinematicShowcase from '../../assets/media/videos/Chandan_Ji_video.mp4'
 
 import all_icon from '../../assets/common/icons/All.svg'
@@ -151,7 +152,14 @@ export default function Media() {
           <div className="media-work-panel">
             <div className="media-work-panel-title reveal" style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12}}>
               <h2 className="section-title reveal" style={{ textAlign: 'left', margin: 0 }}>Our Work</h2>
-              <span className="section-title reveal" style={{ margin: 0 }}>◻ From Artboards</span>
+              <span className="section-title reveal" style={{ margin: 0 }}>
+                <img
+                  src={flowbite_draw}
+                  alt=""
+                  className="section-title__icon"
+                />
+                From Artboards
+              </span>
             </div>
             <TheGridsOf3 />
             <SaleDrivenMultiGrid />

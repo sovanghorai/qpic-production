@@ -167,6 +167,19 @@
   line-height: 1.1;
 }
 
+.section-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.section-title__icon {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  vertical-align: middle;
+  margin-right: 6px;
+}
 .media-service-card {
   width: 100%;
   min-width: 0;
