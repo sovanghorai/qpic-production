@@ -395,30 +395,89 @@
   -webkit-user-drag: none;
 }
 
+
+@property --social-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
 .media-phone__cta {
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
+
   background: var(--color-glass-white);
-  border: 2px solid var(--color-white);
+  border: 2px solid transparent;
   border-radius: 12px;
   padding: 10px 16px;
+
   box-shadow: var(--shadow-soft);
+
   font-family: var(--font-accent);
   font-weight: 600;
   font-size: 0.9rem;
   color: var(--color-black);
+
   transition: transform var(--dur-fast) var(--ease-premium);
+}
+
+/* Gradient border around the actual button */
+.media-phone__cta::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: inherit;
+  padding: 3px;
+
+  background: conic-gradient(
+    from var(--social-angle),
+    #b82bd4,
+    #3285ed,
+    #f04b48,
+    #ff9c18,
+    #f4d600,
+    #f04b48,
+    #3285ed,
+    #b82bd4
+  );
+
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Animate gradient only on hover */
+.media-phone__cta:hover::before {
+  opacity: 1;
+  animation: socialGradientFlow 2.5s linear infinite;
 }
 
 .media-phone__cta:hover {
   transform: translateY(-2px);
 }
 
+@keyframes socialGradientFlow {
+  to {
+    --social-angle: 360deg;
+  }
+}
+
 .media-phone__cta img {
   width: 20px;
   height: 20px;
 }
+
 
 /* ============================================
    CINEMATIC SHOWCASE
