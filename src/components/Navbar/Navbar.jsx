@@ -10,7 +10,7 @@ import homeIcon from '../../assets/common/icons/home.svg'
 import productionsIcon from '../../assets/common/icons/production.svg'
 import mediaIcon from '../../assets/common/icons/media .svg'
 import aboutIcon from '../../assets/common/icons/about_us.svg'
-
+import contactIcon from '../../assets/common/icons/contact_us.svg'
 
 // =====================================================
 // NAVIGATION
@@ -377,11 +377,8 @@ export default function Navbar({ onContactClick }) {
           type="button"
           onClick={handleContactClick}
         >
-          <span
-            className="navbar__cta-icon"
-            aria-hidden="true"
-          >
-            ✦
+          <span className="navbar__cta-icon" aria-hidden="true">
+            <img src={contactIcon} alt="" />
           </span>
 
           Contact Us
