@@ -6,9 +6,7 @@
   position: sticky;
   top: 0;
   z-index: 100;
-
   padding: 24px clamp(20px, 6vw, 80px);
-
   background: transparent;
 }
 
@@ -19,14 +17,10 @@
 
 .navbar__inner {
   display: flex;
-
   align-items: center;
   justify-content: space-between;
-
   gap: 16px;
-
   max-width: 1760px;
-
   margin: 0 auto;
 }
 
@@ -37,57 +31,28 @@
 
 .navbar__logo {
   font-family: var(--font-heading);
-
   font-weight: 700;
   font-size: 1.15rem;
-
   background: rgba(255, 255, 255, 0.1);
-
   padding: 12px 16px;
-
   border-radius: 20px;
-
   box-shadow: var(--shadow-nav);
-
   white-space: nowrap;
 }
 
 
 /* =====================================================
    DESKTOP NAVIGATION
-=======================start============================== */
-/* // Comment this only smoth transition */
-/* .navbar__links {
-  position: relative;
-
-  display: flex;
-
-  align-items: center;
-
-  gap: 20px;
-
-  background: rgba(255, 255, 255, 0.1);
-
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
-
-  border: 1px solid var(--color-border-grey);
-
-  border-radius: 20px;
-
-  padding: 8px;
-
-  box-shadow: var(--shadow-nav);
-} */
-
-/*========================end============================= */
+===================================================== */
 
 .navbar__links {
+  position: relative; /* anchors the sliding active bar */
   display: flex;
   align-items: center;
   gap: 0;
   background: rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
   border: 1px solid var(--color-border-grey);
   border-radius: 20px;
   padding: 8px;
@@ -121,17 +86,13 @@
 /* Separator */
 .navbar__link:not(:last-child)::after {
   content: '|';
-
   position: absolute;
   right: -1px;
   top: 50%;
-
   transform: translateY(-50%);
-
   color: var(--color-black);
   font-size: 15px;
   font-weight: 500;
-
   pointer-events: none;
 }
 
@@ -143,49 +104,28 @@
 }
 
 
-/* Hide separator inside/next to active pill */
-.navbar__link--active::after {
-  color: var(--color-black);
-}
-
-
 /* =====================================================
    BLACK ACTIVE BAR
 ===================================================== */
 
 .navbar__active-indicator {
   position: absolute;
-
   left: 0;
   top: 0;
-
   z-index: 0;
-
   width: 0;
   height: 0;
-
   border-radius: 14px;
-
   background: var(--color-black);
-
   pointer-events: none;
 
-  /*
-   * Main smooth animation
-   */
+  /* Main smooth animation */
   transition:
-    transform 0.55s
-      cubic-bezier(0.22, 1, 0.36, 1),
-
-    width 0.4s
-      cubic-bezier(0.22, 1, 0.36, 1),
-
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.4s cubic-bezier(0.22, 1, 0.36, 1),
     height 0.3s ease;
 
-  will-change:
-    transform,
-    width,
-    height;
+  will-change: transform, width, height;
 }
 
 
@@ -211,33 +151,19 @@
 
 
 /* =====================================================
-   ICON SPACE
+   ICON SPACE (shown for the active item only)
 ===================================================== */
 
 .navbar__icon-space {
-  position: absolute;
-  left: 14px;
-  top: 50%;
-  transform: translateY(-50%) translateX(-5px);
-
+  display: none;
   width: 22px;
   height: 22px;
-  margin: 0;
-
-  opacity: 0;
+  flex-shrink: 0;
   pointer-events: none;
 }
 
-
-/* =====================================================
-   ACTIVE ICON
-===================================================== */
-
-.navbar__link--active
-  .navbar__icon-space {
-  opacity: 1;
-
-  transform: translateX(0);
+.navbar__link--active .navbar__icon-space {
+  display: block;
 }
 
 
@@ -247,12 +173,9 @@
 
 .navbar__link-icon {
   display: block;
-
   width: 22px;
   height: 22px;
-
   object-fit: contain;
-
   flex-shrink: 0;
 }
 
@@ -261,15 +184,8 @@
    TEXT
 ===================================================== */
 
-.navbar__link--active .navbar__icon-space {
-  opacity: 1;
-  transform: translateY(-50%) translateX(0);
-}
-
-/* Keep text centered independently of icon */
 .navbar__link-text {
   display: block;
-  width: 100%;
   text-align: center;
   font-size: 20px;
   font-weight: 700;
@@ -282,42 +198,25 @@
 
 .navbar__cta {
   display: inline-flex;
-
   align-items: center;
   justify-content: center;
-
   gap: 10px;
-
   background: var(--color-black);
-
   color: var(--color-white);
-
   border: 1px solid var(--color-border-grey);
-
   border-radius: 20px;
-
   padding: 18px 26px;
-
   font-family: var(--font-display);
-
   font-weight: 700;
-
   font-size: 1rem;
-
   box-shadow: var(--shadow-nav);
-
   white-space: nowrap;
-
-  transition:
-    transform var(--dur-fast)
-    var(--ease-premium);
+  transition: transform var(--dur-fast) var(--ease-premium);
 }
-
 
 .navbar__cta:hover {
   transform: translateY(-2px);
 }
-
 
 .navbar__cta-icon {
   font-size: 1rem;
@@ -336,7 +235,6 @@
 
   .navbar__link {
     padding: 10px 12px;
-
     font-size: 0.9rem;
   }
 
@@ -355,327 +253,203 @@
 
   .navbar {
     padding: 12px 16px;
-
     background: transparent;
-
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
 
-
   .navbar__inner {
     display: flex;
-
     align-items: center;
     justify-content: space-between;
-
     width: 100%;
-
     position: relative;
   }
 
 
-  /* ===================================================
-     LOGO
-  =================================================== */
+  /* LOGO */
 
   .navbar__logo {
     font-size: 1rem;
-
     padding: 12px 16px;
-
     border-radius: 20px;
   }
 
 
-  /* ===================================================
-     HIDE DESKTOP NAV
-  =================================================== */
+  /* HIDE DESKTOP NAV + CONTACT */
 
   .navbar__links {
     display: none;
   }
-
-
-  /* ===================================================
-     HIDE DESKTOP CONTACT
-  =================================================== */
 
   .navbar__cta {
     display: none;
   }
 
 
-  /* ===================================================
-     HAMBURGER
-  =================================================== */
+  /* HAMBURGER */
 
   .navbar__hamburger {
     display: flex;
-
     width: 48px;
     height: 48px;
-
     padding: 0;
-
     border: 1px solid var(--color-border-grey);
-
     border-radius: 18px;
-
     background: rgba(255, 255, 255, 0.1);
-
     backdrop-filter: blur(5px);
     -webkit-backdrop-filter: blur(5px);
-
     box-shadow: var(--shadow-nav);
-
     align-items: center;
     justify-content: center;
-
     flex-direction: column;
-
     gap: 5px;
-
     cursor: pointer;
   }
 
-
   .navbar__hamburger span {
     display: block;
-
     width: 20px;
     height: 2px;
-
     background: var(--color-black);
-
     border-radius: 2px;
-
     transition:
       transform 0.25s ease,
       opacity 0.25s ease;
   }
 
 
-  /* ===================================================
-     HAMBURGER → X
-  =================================================== */
+  /* HAMBURGER → X */
 
-  .navbar__hamburger--open
-    span:nth-child(1) {
-    transform:
-      translateY(7px)
-      rotate(45deg);
+  .navbar__hamburger--open span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
   }
 
-
-  .navbar__hamburger--open
-    span:nth-child(2) {
+  .navbar__hamburger--open span:nth-child(2) {
     opacity: 0;
   }
 
-
-  .navbar__hamburger--open
-    span:nth-child(3) {
-    transform:
-      translateY(-7px)
-      rotate(-45deg);
+  .navbar__hamburger--open span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
   }
 
 
-  /* ===================================================
-     MOBILE MENU
-  =================================================== */
+  /* MOBILE MENU */
 
   .navbar__mobile-menu {
     position: absolute;
-
     top: calc(100% + 10px);
-
     left: 0;
     right: 0;
-
     padding: 12px;
-
-    background:
-      rgba(247, 247, 247, 0.92);
-
+    background: rgba(247, 247, 247, 0.92);
     backdrop-filter: blur(15px);
     -webkit-backdrop-filter: blur(15px);
-
     border: 1px solid var(--color-border-grey);
-
     border-radius: 22px;
-
     box-shadow: var(--shadow-nav);
-
     opacity: 0;
-
     visibility: hidden;
-
     transform: translateY(-10px);
-
     pointer-events: none;
-
     transition:
       opacity 0.25s ease,
       transform 0.25s ease,
       visibility 0.25s ease;
-
     z-index: 200;
   }
 
-
   .navbar__mobile-menu--open {
     opacity: 1;
-
     visibility: visible;
-
     pointer-events: auto;
-
     transform: translateY(0);
   }
 
 
-  /* ===================================================
-     MOBILE LINKS
-  =================================================== */
+  /* MOBILE LINKS */
 
   .navbar__mobile-links {
     display: flex;
-
     flex-direction: column;
-
     gap: 5px;
   }
 
-
   .navbar__mobile-link {
     display: flex;
-
     align-items: center;
-
     min-height: 48px;
-
     padding: 12px 16px;
-
     border-radius: 14px;
-
     font-family: var(--font-display);
-
     font-size: 1rem;
-
     font-weight: 700;
-
     color: var(--color-black);
-
     transition:
       background 0.25s ease,
       color 0.25s ease;
   }
 
-
   .navbar__mobile-link--active {
     background: var(--color-black);
-
     color: var(--color-white);
   }
 
 
-  /* ===================================================
-     MOBILE ICON
-  =================================================== */
+  /* MOBILE ICON */
 
   .navbar__mobile-icon-space {
     display: flex;
-
     align-items: center;
     justify-content: center;
-
     width: 0;
-
     height: 21px;
-
     overflow: hidden;
-
     margin-right: 0;
-
     opacity: 0;
-
     transform: translateX(-5px);
-
     flex-shrink: 0;
-
     transition:
-      width 0.35s
-        cubic-bezier(0.22, 1, 0.36, 1),
-
-      margin-right 0.35s
-        cubic-bezier(0.22, 1, 0.36, 1),
-
+      width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      margin-right 0.35s cubic-bezier(0.22, 1, 0.36, 1),
       opacity 0.2s ease,
-
-      transform 0.35s
-        cubic-bezier(0.22, 1, 0.36, 1);
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   }
-
 
   .navbar__mobile-icon-space--active {
     width: 21px;
-
     margin-right: 10px;
-
     opacity: 1;
-
     transform: translateX(0);
   }
 
-
   .navbar__mobile-link-icon {
     display: block;
-
     width: 21px;
     height: 21px;
-
     object-fit: contain;
-
     flex-shrink: 0;
   }
 
 
-  /* ===================================================
-     MOBILE CONTACT
-  =================================================== */
+  /* MOBILE CONTACT */
 
   .navbar__mobile-cta {
     width: 100%;
-
     margin-top: 10px;
-
     display: flex;
-
     align-items: center;
     justify-content: center;
-
     gap: 10px;
-
     min-height: 50px;
-
     padding: 12px 18px;
-
     border: 1px solid var(--color-border-grey);
-
     border-radius: 16px;
-
     background: var(--color-black);
-
     color: var(--color-white);
-
     font-family: var(--font-display);
-
     font-size: 1rem;
-
     font-weight: 700;
-
     cursor: pointer;
   }
 
@@ -706,6 +480,52 @@
   .navbar__mobile-menu {
     display: block;
   }
+
+}
+
+
+/* =====================================================
+   ACTIVE ICON + TEXT SPACING (desktop and tablet)
+===================================================== */
+
+@media (min-width: 768px) {
+
+  .navbar__link {
+    --pad: 18px;
+    gap: 10px;
+    /* 16px = half of (22px icon + 10px gap), so width stays the same when active */
+    padding-inline: calc(var(--pad) + 16px);
+  }
+
+  .navbar__link--active {
+    padding-inline: var(--pad);
+  }
+
+  /* no separator touching the active pill */
+  .navbar__link--active::after,
+  .navbar__link:has(+ .navbar__link--active)::after {
+    display: none;
+  }
+
+}
+
+/* Tablet and small laptop: links move to a second row */
+@media (min-width: 768px) and (max-width: 1199px) {
+
+  .navbar__inner {
+    display: grid;
+    grid-template-columns: auto auto;
+  }
+
+  .navbar__logo { justify-self: start; }
+  .navbar__cta { grid-area: 1 / 2; justify-self: end; }
+  .navbar__links { grid-area: 2 / 1 / 3 / -1; justify-self: center; }
+
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+
+  .navbar__link { --pad: 12px; }
 
 }
 
