@@ -241,7 +241,7 @@ export default function Media() {
       {/* FREE SOCIAL AUDIT — reuses shared ContactForm */}
       <section className="section" id="contact">
         <div className="container">
-          <h2 className="section-title media-audit-title reveal">Free Social Audit</h2>
+          <h2 className="section-title-production media-audit-title reveal">Free Social Audit</h2>
           <div className="reveal">
             <ContactForm />
           </div>
