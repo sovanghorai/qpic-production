@@ -1,5 +1,5 @@
-import traser_weide_gride from '../../../assets/media/images/teaser_weide_gride.png'
-import instagram_gride from '../../../assets/media/images/instgram_traser_grid.png'
+import traser_weide_gride from '../../../assets/media/images/teaser_weide_gride.jpg'
+import instagram_gride from '../../../assets/media/images/instgram_traser_grid.jpg'
 import gride_01 from '../../../assets/media/images/gride_1.png'
 import gride_02 from '../../../assets/media/images/gride_2.png'
 import gride_03 from '../../../assets/media/images/gride_3.png'

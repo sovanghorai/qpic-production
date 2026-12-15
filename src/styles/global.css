@@ -65,10 +65,23 @@ ul { list-style: none; }
 }
 
 .section-title {
-  display: block;
+  /* display: block;
   width: 100%;
   margin-left: auto;
-  margin-right: auto;
+  margin-right: auto; */
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--color-heading-muted);
+  text-align: center;
+  font-size: var(--fs-xll);
+  line-height: 1.15;
+}
+
+.section-title-production {
+  /* display: block;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto; */
   font-family: var(--font-display);
   font-weight: 800;
   color: var(--color-heading-muted);

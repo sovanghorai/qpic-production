@@ -316,7 +316,7 @@ export default function Productions() {
       {/* SERVICES OFFERED */}
       <section className="section" id="services">
         <div className="container">
-          <h2 className="section-title reveal" style={{ color: '#fff', marginBottom: 48 }}>
+          <h2 className="section-title-production reveal" style={{ color: '#fff', marginBottom: 48 }}>
             Services Offered
           </h2>
 
@@ -359,7 +359,7 @@ export default function Productions() {
           no JSX changes needed. */}
       <section className="section" id="work">
         <div className="container">
-          <h2 className="section-title reveal" style={{ color: '#fff', marginBottom: 24 }}>Our Work</h2>
+          <h2 className="section-title-production reveal" style={{ color: '#fff', marginBottom: 24 }}>Our Work</h2>
           <img src={spark} alt="" className="prod-spark" />
           <div className="prod-work">
             {workVideos.map((videos, i) => (
@@ -397,7 +397,7 @@ export default function Productions() {
       {/* CONTACT — reuses shared ContactForm */}
       <section className="section" id="contact">
         <div className="container">
-          <h2 className="section-title prod-contact-title reveal">Contact us</h2>
+          <h2 className="section-title-production prod-contact-title reveal">Contact us</h2>
           <div className="reveal">
             <ContactForm />
           </div>

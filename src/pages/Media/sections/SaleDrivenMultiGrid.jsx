@@ -1,5 +1,5 @@
 import saleDrivenGrideOne from '../../../assets/media/images/sale_driven_gride_1.png'
-import saleDrivenGrideTwo from '../../../assets/media/images/sale_driven_gride_2.png'
+import saleDrivenGrideTwo from '../../../assets/media/images/sale_driven_gride_2.jpg'
 import saleDrivenGrideThree from '../../../assets/media/images/sale_driven_gride_3.png'
 import './SaleDrivenMultiGrid.css'
 
