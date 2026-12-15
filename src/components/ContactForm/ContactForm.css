@@ -1,9 +1,21 @@
-
 /* =========================================
    MAIN CONTACT CONTAINER
 ========================================= */
 
 .contact-form {
+  /* used by the close button */
+  --shine: radial-gradient(120% 170% at 0% 0%, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.07) 42%, rgba(255, 255, 255, 0) 70%);
+  --rim: inset 1px 1px 1px rgba(255, 255, 255, 0.32), inset -1px -1px 1px rgba(255, 255, 255, 0.1);
+
+  /* reference glass: bright top-left + bottom-right edge, soft inner bloom */
+  --glass-rim:
+    inset 1px 1px 0 -0.25px rgba(255, 255, 255, 0.46),
+    inset -1px -1px 0 -0.25px rgba(255, 255, 255, 0.38),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset -8px -8px 14px -6px rgba(255, 255, 255, 0.09),
+    inset 8px 0 14px -8px rgba(0, 0, 0, 0.14);
+  --glass-fill: rgba(255, 255, 255, 0.07);
+
   position: relative;
   display: grid;
   grid-template-columns: 0.9fr 1.2fr;
@@ -11,17 +23,13 @@
 
   width: 100%;
   min-height: 640px;
-
   padding: 12px 12px 12px clamp(32px, 5vw, 60px);
 
   background: var(--gradient-dark);
-
   border: 9px solid #ffffff;
   border-radius: clamp(65px, 11vw, 140px);
   corner-shape: superellipse(1.6);
-  box-shadow:
-    0 0 12px rgba(255, 255, 255, 0.65),
-    0 0 25px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.65), 0 0 25px rgba(0, 0, 0, 0.12);
 
   color: var(--color-white);
   overflow: hidden;
@@ -46,8 +54,7 @@
 }
 
 /* =========================================
-   CONTACT BADGE
-   No additional border / background / glow
+   CONTACT BADGE (PILL + LOGO CHIP)
 ========================================= */
 
 .contact-form__badge {
@@ -57,15 +64,17 @@
   gap: 12px;
 
   width: fit-content;
-  padding: 0;
+  padding: 4px 18px 4px 4px;
 
-  background: transparent;
-  border: none;
-  border-radius: 0;
-  box-shadow: none;
+  background: var(--glass-fill);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  box-shadow: var(--glass-rim);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
 
   font-weight: 700;
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(255, 255, 255, 0.85);
 }
 
 .contact-form__badge-icon {
@@ -76,27 +85,21 @@
   width: 44px;
   height: 44px;
   min-width: 44px;
-
   padding: 0;
 
-  background: transparent;
-  border: none;
-  border-radius: 0;
-  box-shadow: none;
+  background: var(--glass-fill);
+  border: 1px solid transparent;
+  border-radius: 50%;
+  box-shadow: var(--glass-rim);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
 }
 
 .contact-form__badge-icon img {
   display: block;
-
-  width: 44px;
-  height: 44px;
-
+  width: 26px;
+  height: 26px;
   object-fit: contain;
-
-  border: none;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
 }
 
 /* =========================================
@@ -109,26 +112,21 @@
 
 .contact-form__title {
   margin: 0 0 8px;
-
   font-family: var(--font-display);
   font-weight: 800;
   font-size: clamp(2rem, 3.5vw, 2.6rem);
   line-height: 1.1;
-
   color: #ffffff;
 }
 
 .contact-form__subtitle {
   margin: 0;
-
+  max-width: 380px;
   font-family: var(--font-display);
   font-weight: 500;
   font-size: 0.95rem;
   line-height: 1.45;
-
   color: rgba(255, 255, 255, 0.75);
-
-  max-width: 380px;
 }
 
 /* =========================================
@@ -139,20 +137,17 @@
   display: flex;
   flex-direction: column;
   gap: 17px;
-
   margin: 0;
   padding: 0;
-
   list-style: none;
 }
 
 /* =========================================
-   CONTACT CARDS - GLASS EFFECT
+   CONTACT CARDS - GLASS
 ========================================= */
 
 .contact-form__detail {
   position: relative;
-
   display: flex;
   align-items: center;
   gap: 16px;
@@ -160,72 +155,59 @@
   width: 100%;
   min-width: 0;
   min-height: 66px;
-
   padding: 5px 18px 5px 5px;
 
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.13) 0%,
-    rgba(255, 255, 255, 0.09) 45%,
-    rgba(255, 255, 255, 0.07) 100%
-  );
-
-  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid transparent;
   border-radius: 19px;
+  box-shadow: var(--glass-rim);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
 
-  box-shadow:
-    inset 0 1px 2px rgba(255, 255, 255, 0.14),
-    inset 0 -4px 8px rgba(0, 0, 0, 0.10),
-    0 2px 5px rgba(0, 0, 0, 0.14);
-
-  transition:
-    background 0.25s ease,
-    border-color 0.25s ease,
-    box-shadow 0.25s ease;
+  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 /* =========================================
-   CONTACT ICON - ORIGINAL SVG ONLY
+   CONTACT ICON CHIP
 ========================================= */
 
 .contact-form__detail-icon {
   display: block;
+  box-sizing: border-box;
 
-  width: 58px;
-  height: 58px;
-  min-width: 58px;
-
-  object-fit: contain;
+  width: 54px;
+  height: 54px;
+  min-width: 54px;
+  padding: 6px;
   flex-shrink: 0;
 
-  border: none;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  padding: 0;
+  object-fit: contain;
+  background: var(--glass-fill);
+  border: 1px solid transparent;
+  border-radius: 15px;
+  box-shadow: var(--glass-rim);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
 }
 
 /* =========================================
-   RIGHT SIDE LOCATION SVG
+   RIGHT SIDE ARROW CIRCLE
 ========================================= */
 
 .contact-form__detail-arrow {
   display: block;
+  box-sizing: border-box;
 
-  width: 30px;
-  height: 30px;
-  min-width: 30px;
-
+  width: 28px;
+  height: 28px;
+  min-width: 26px;
   margin-left: auto;
-
-  object-fit: contain;
   flex-shrink: 0;
 
-  border: none;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  padding: 0;
+  object-fit: contain;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid transparent;
+  border-radius: 50%;
 }
 
 /* =========================================
@@ -239,28 +221,23 @@
 
 .contact-form__detail-label {
   margin: 0 0 5px;
-
   font-size: 0.9rem;
   font-weight: 700;
-
-  color: rgba(255, 255, 255, 0.82);
+  color: rgba(255, 255, 255, 0.85);
 }
 
 .contact-form__detail-value {
   margin: 0;
-
   font-size: 0.9rem;
   font-weight: 400;
-
   color: rgba(255, 255, 255, 0.78);
-
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 /* =========================================
-   RIGHT FORM PANEL
+   RIGHT FORM PANEL - GLASS
 ========================================= */
 
 .contact-form__right {
@@ -272,15 +249,13 @@
   min-width: 0;
   padding: 32px 36px;
 
-  background: rgba(255, 255, 255, 0.035);
-
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: var(--glass-fill);
+  border: 1px solid transparent;
   border-radius: 48px 100px 100px 48px;
   corner-shape: superellipse(1.6);
-
-  box-shadow:
-    inset 0 1px 8px rgba(255, 255, 255, 0.035),
-    0 0 12px rgba(255, 255, 255, 0.025);
+  box-shadow: var(--glass-rim);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
 }
 
 .contact-form__row {
@@ -290,37 +265,29 @@
 }
 
 /* =========================================
-   INPUT FIELDS
+   INPUT FIELDS - GLASS
 ========================================= */
 
 .contact-form__input {
   display: block;
-
   width: 100%;
   min-width: 0;
-
   padding: 21px;
 
-  background: rgba(203, 203, 203, 0.12);
-
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: var(--glass-fill);
+  border: 1px solid transparent;
   border-radius: 21px;
+  box-shadow: var(--glass-rim);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
 
   outline: none;
   color: #ffffff;
-
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 0.95rem;
 
-  box-shadow:
-    inset 0 1px 7px rgba(255, 255, 255, 0.055),
-    0 0 7px rgba(255, 255, 255, 0.035);
-
-  transition:
-    border-color 0.25s ease,
-    box-shadow 0.25s ease,
-    background 0.25s ease;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
 }
 
 .contact-form__input::placeholder {
@@ -329,13 +296,8 @@
 }
 
 .contact-form__input:focus {
-  border-color: rgba(255, 255, 255, 0.65);
-  background: rgba(255, 255, 255, 0.15);
-
-  box-shadow:
-    inset 0 1px 8px rgba(255, 255, 255, 0.1),
-    0 0 5px rgba(255, 255, 255, 0.25),
-    0 0 12px rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.55);
+  box-shadow: var(--glass-rim), 0 0 8px rgba(255, 255, 255, 0.2);
 }
 
 /* =========================================
@@ -346,7 +308,7 @@
   min-height: 155px;
   border-radius: 24px;
   resize: vertical;
-  font-weight: 400;
+  font-weight: 700;
 }
 
 /* =========================================
@@ -357,25 +319,22 @@
   width: 100%;
   padding: 21px;
 
-  background: #ffffff;
+  background: #f7f7f7;
   color: #000000;
-
-  border: none;
+  border: 1px solid #f7f7f7;
   border-radius: 21px;
+  box-shadow: inset 0 1px 0 #ffffff;
 
   font-family: var(--font-display);
   font-weight: 800;
   font-size: 1.15rem;
-
   cursor: pointer;
 
-  transition:
-    background 0.25s ease,
-    transform 0.25s ease;
+  transition: background 0.25s ease, transform 0.25s ease;
 }
 
 .contact-form__submit:hover {
-  background: #eeeeee;
+  background: #ececec;
 }
 
 /* =========================================
@@ -390,17 +349,15 @@
 
   width: 44px;
   height: 44px;
-
   display: flex;
   align-items: center;
   justify-content: center;
 
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: var(--shine), rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: 50%;
-
-  background: rgba(255, 255, 255, 0.15);
+  box-shadow: var(--rim);
   color: #ffffff;
-
   font-size: 1.2rem;
   cursor: pointer;
 }
@@ -413,16 +370,12 @@
   .contact-form {
     grid-template-columns: 1fr 1.2fr;
     gap: 24px;
-
     min-height: 580px;
     padding-left: 30px;
-
     border-radius: 70px;
   }
 
-  .contact-form__left {
-    padding: 35px 0;
-  }
+  .contact-form__left { padding: 35px 0; }
 
   .contact-form__right {
     padding: 25px 22px;
@@ -430,29 +383,24 @@
     gap: 16px;
   }
 
-  .contact-form__detail {
-    gap: 10px;
-  }
+  .contact-form__detail { gap: 10px; }
 
   .contact-form__detail-icon {
     width: 48px;
     height: 48px;
     min-width: 48px;
+    padding: 11px;
   }
 
   .contact-form__detail-arrow {
-    width: 27px;
-    height: 27px;
-    min-width: 27px;
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    padding: 5px;
   }
 
-  .contact-form__row {
-    gap: 12px;
-  }
-
-  .contact-form__input {
-    padding: 18px;
-  }
+  .contact-form__row { gap: 12px; }
+  .contact-form__input { padding: 18px; }
 }
 
 /* =========================================
@@ -463,10 +411,8 @@
   .contact-form {
     grid-template-columns: 1fr;
     gap: 22px;
-
     min-height: auto;
     padding: 22px;
-
     border: 6px solid #ffffff;
     border-radius: 48px;
   }
@@ -476,66 +422,41 @@
     gap: 20px;
   }
 
-  /* Badge: icon above text */
-
   .contact-form__badge {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-
     gap: 7px;
-    width: fit-content;
-
-    padding: 0;
-
+    padding: 8px 18px;
+    border-radius: 28px;
     font-size: 0.85rem;
-
-    border: none;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
   }
 
   .contact-form__badge-icon {
-    width: 44px;
-    height: 44px;
-    min-width: 44px;
-
-    padding: 0;
-
-    border: none;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
   }
 
   .contact-form__badge-icon img {
-    width: 44px;
-    height: 44px;
+    width: 22px;
+    height: 22px;
   }
 
-  .contact-form__heading {
-    margin-top: 0;
-  }
-
-  .contact-form__title {
-    font-size: 2rem;
-  }
+  .contact-form__heading { margin-top: 0; }
+  .contact-form__title { font-size: 2rem; }
 
   .contact-form__subtitle {
     font-size: 0.9rem;
     line-height: 1.45;
   }
 
-  .contact-form__details {
-    gap: 10px;
-  }
+  .contact-form__details { gap: 10px; }
 
   .contact-form__detail {
     min-height: 54px;
     gap: 12px;
-
     padding: 5px 12px 5px 5px;
     border-radius: 17px;
   }
@@ -544,21 +465,18 @@
     width: 44px;
     height: 44px;
     min-width: 44px;
+    padding: 10px;
+    border-radius: 13px;
   }
 
   .contact-form__detail-arrow {
-    width: 25px;
-    height: 25px;
-    min-width: 25px;
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
   }
 
-  .contact-form__detail-label {
-    font-size: 0.8rem;
-  }
-
-  .contact-form__detail-value {
-    font-size: 0.75rem;
-  }
+  .contact-form__detail-label { font-size: 0.8rem; }
+  .contact-form__detail-value { font-size: 0.75rem; }
 
   .contact-form__right {
     gap: 12px;
@@ -591,7 +509,6 @@
   .contact-form__close {
     top: 12px;
     right: 12px;
-
     width: 36px;
     height: 36px;
   }

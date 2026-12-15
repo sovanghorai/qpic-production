@@ -2,10 +2,12 @@
 import { useState } from 'react'
 import './ContactForm.css'
 
-import callIcon from '../../assets/common/icons/CALL.svg'
-import locationIcon from '../../assets/common/icons/LOCATION.svg'
-import mailIcon from '../../assets/common/icons/MAIL.svg'
-import locationSecondaryIcon from '../../assets/common/icons/LOACRION_SECONDARY.svg'
+import callIcon from '../../assets/common/icons/fluent_call-24-regular.svg'
+import locationIcon from '../../assets/common/icons/hugeicons_location-08.svg'
+import mailIcon from '../../assets/common/icons/hugeicons_mail-edit-01.svg'
+import mailIconSecondary from '../../assets/common/icons/streamline-flex_inbox-open.svg'
+import locationSecondaryIcon from '../../assets/common/icons/fluent_location-arrow-12-regular.svg'
+
 
 const contactDetails = [
   {
@@ -70,7 +72,7 @@ export default function ContactForm({ variant = 'section', onClose }) {
 
         <div className="contact-form__badge">
           <span className="contact-form__badge-icon">
-            <img src={mailIcon} alt="" />
+            <img src={mailIconSecondary} alt="" />
           </span>
           Contact
         </div>
