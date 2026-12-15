@@ -110,7 +110,7 @@ export default function About() {
       {/* TRUSTED BRANDS */}
       <section className="section">
         <div className="container">
-          <h2 className="section-title reveal" style={{ marginBottom: 48 }}>
+          <h2 className="section-title-production reveal" style={{ marginBottom: 48 }}>
             Our Trusted Brands
           </h2>
 
@@ -162,7 +162,7 @@ export default function About() {
       {/* CONTACT — reuses the shared ContactForm component */}
       <section className="section" id="contact">
         <div className="container">
-          <h2 className="section-title reveal" style={{ marginBottom: 40 }}>Contact us</h2>
+          <h2 className="section-title-production reveal" style={{ marginBottom: 40 }}>Contact us</h2>
           <div className="reveal">
             <ContactForm />
           </div>
