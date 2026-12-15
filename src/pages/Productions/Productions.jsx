@@ -285,9 +285,9 @@ export default function Productions() {
           and its own ProductionVideoSlider instance; the Hero video is never
           passed in here. */}
       <div className="prod-page">
-        <div className="prod-featured-section">
+        {/* <div className="prod-featured-section">
           <ProductionVideoSlider items={featuredVideos} />
-        </div>
+        </div> */}
 
         <div className="prod-blob" style={{ left: '25%', top: '40px' }} />
 
