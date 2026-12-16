@@ -86,14 +86,14 @@ ul { list-style: none; }
   font-weight: 800;
   color: var(--color-heading-muted);
   text-align: center;
-  font-size: var(--fs-xll);
+  font-size: var(--fs-xxl);
   line-height: 1.15;
 }
 
 .section-title.solid {
   font-family: var(--font-heading);
   font-weight: 700;
-  color: var(--color-heading-muted);
+  color:#4d4949;;
 }
 
 .body-copy {
