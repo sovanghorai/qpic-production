@@ -5,7 +5,7 @@
 import serviceVideos_01 from '../../assets/production/videos/serviceVideos_01.mp4'
 import serviceVideos_02 from '../../assets/production/videos/serviceVideos_02.mp4'
 import serviceVideos_03 from '../../assets/production/videos/serviceVideos_03.mp4'
-import serviceVideos_04 from '../../assets/production/videos/serviceVideos_04.mp4'
+// import serviceVideos_04 from '../../assets/production/videos/serviceVideos_04.mp4'
 import serviceVideos_05 from '../../assets/production/videos/serviceVideos_05.mp4'
 import serviceVideos_06 from '../../assets/production/videos/serviceVideos_06.mp4'
 
@@ -39,9 +39,9 @@ export const serviceVideos = [
   serviceVideos_01,
   serviceVideos_02,
   serviceVideos_03,
-  serviceVideos_04,
   serviceVideos_05,
   serviceVideos_06,
+  serviceVideos_03,
 ]
 
 // Our Work — featured-link avatar + arrow icon (shared across all 7 cards)
