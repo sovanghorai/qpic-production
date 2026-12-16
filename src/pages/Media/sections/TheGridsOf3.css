@@ -60,14 +60,20 @@
 }
 
 
-.grids-of-3__teaser-wide img,
+.grids-of-3__teaser-wide img{
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Don't delay rendering after the image arrives */
+  vertical-align: middle;
+}
 .grids-of-3__teaser-dark img {
   display: block;
-
   width: 100%;
   height: 100%;
 
-  object-fit: cover;
+  object-fit: contain;
 
   /* Don't delay rendering after the image arrives */
   vertical-align: middle;
