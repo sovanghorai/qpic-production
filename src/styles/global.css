@@ -51,6 +51,10 @@ ul { list-style: none; }
   padding: clamp(30px, 8vw, 40px) 0;
   /* padding: clamp(48px, 8vw, 100px) 0; */
 }
+.section--no-padding {
+  padding-bottom: clamp(30px, 8vw, 40px) 0;
+  /* padding: clamp(48px, 8vw, 100px) 0; */
+}
 
 .eyebrow-pill {
   display: inline-flex;

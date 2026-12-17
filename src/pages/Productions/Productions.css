@@ -4,6 +4,8 @@
   color: #fff;
 }
 
+.production-contact { padding-bottom: 80px; }
+
 @media (max-width: 768px) {
   .production .container {
     width: 100%;
@@ -1157,6 +1159,28 @@
 @media (max-width: 480px) {
   .featured-links__thumbs {
     gap: 8px;
+  }
+}
+
+.production-intro__union-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 20px;
+}
+
+.production-intro__spark {
+  display: block;
+  width: min(460px, 80%);
+  height: auto;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+  .production-intro__spark {
+    width: 75%;
   }
 }
 

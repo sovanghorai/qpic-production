@@ -1,7 +1,9 @@
 /* ============================================
    MEDIA HERO
 ============================================ */
-
+.media-contact {
+  padding-bottom: 110px;
+}
 .media-hero {
   position: relative;
   z-index: 1;
@@ -71,9 +73,31 @@
   color: var(--color-black);
 }
 
+.media-intro__union-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 20px;
+}
+
+.media-intro__union {
+  display: block;
+  width: min(560px, 80%);
+  height: auto;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+  .media-intro__union {
+    width: 75%;
+  }
+}
+
 .media-subtitle {
   max-width: 1230px;
-  margin: clamp(24px, 4vw, 48px) auto 0;
+  margin: 0 auto;
   text-align: center;
   font-family: var(--font-display);
   font-size: clamp(1.2rem, 1.8vw, 1.75rem);
@@ -190,7 +214,7 @@
   align-items: stretch;
   gap: clamp(18px, 2vw, 26px);
 
-  padding: clamp(8px, 2vw, 12px);
+  padding: clamp(8px, 2vw, 24px);
   border: 8px solid var(--color-white);
   border-radius: var(--radius-xll);
   corner-shape: superellipse(1.6);
@@ -300,7 +324,7 @@
   margin: 0 0 2px;
   padding: 8px 22px;
   border: 6px solid var(--color-white);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-xxl);
   corner-shape: superellipse(1.6);
   background: var(--color-glass-white);
   box-shadow: var(--shadow-soft);
@@ -309,7 +333,7 @@
 
 .media-case {
   border: 10px solid var(--color-white);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-xxl);
   corner-shape: superellipse(1.6);
   background: var(--color-glass-white);
   box-shadow: var(--shadow-soft);
@@ -579,7 +603,7 @@
 
   .media-service-card {
     gap: 16px;
-    padding: 14px;
+    padding: 12px;
     border-width: 7px;
   }
 

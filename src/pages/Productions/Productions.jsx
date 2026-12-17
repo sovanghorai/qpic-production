@@ -10,9 +10,10 @@ import cinematicShowcase from '../../assets/media/videos/Chandan_Ji_video.mp4'
 import workLinkIcon from '../../assets/production/icons/flowbite_link-outline.svg'
 import workAvatar from '../../assets/production/icons/qpic_small_logo.jpg'
 import workArrowIcon from '../../assets/production/icons/line-md_arrow-right.svg'
+import spark from '../../assets/production/icons/spark.png'
 import {
   heroScreenThumb,
-  carouselCardPhoto, carouselTrendIcon, spark, serviceVideos,
+  carouselCardPhoto, carouselTrendIcon, serviceVideos,
 } from '../../assets/production/index.js'
 import './Productions.css'
 
@@ -360,7 +361,6 @@ export default function Productions() {
       <section className="section" id="work">
         <div className="container">
           <h2 className="section-title-production reveal" style={{ color: '#fff', marginBottom: 24 }}>Our Work</h2>
-          <img src={spark} alt="" className="prod-spark" />
           <div className="prod-work">
             {workVideos.map((videos, i) => (
               <WorkCard
@@ -373,6 +373,10 @@ export default function Productions() {
           </div>
         </div>
       </section>
+
+      <div className="production-intro__union-wrapper">
+          <img src={spark} alt=""  className="production-intro__spark" aria-hidden="true" />
+      </div>
 
       {/* Cinematic showcase */}
       <div className="prod-showcase reveal">
@@ -398,7 +402,7 @@ export default function Productions() {
       <section className="section" id="contact">
         <div className="container">
           <h2 className="section-title-production prod-contact-title reveal">Contact us</h2>
-          <div className="reveal">
+          <div className="reveal production-contact">
             <ContactForm />
           </div>
         </div>

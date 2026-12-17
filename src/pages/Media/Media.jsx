@@ -14,6 +14,7 @@ import silver_scroll_1 from '../../assets/media/images/silver_scroll.png'
 import instagramIcon from '../../assets/common/icons/instagram.svg'
 import flowbite_draw from '../../assets/common/icons/flowbite_draw-square-outline.svg'
 import cinematicShowcase from '../../assets/media/videos/Chandan_Ji_video.mp4'
+import union from '../../assets/media/images/union.png'
 
 import all_icon from '../../assets/common/icons/All.svg'
 import services_icon from '../../assets/common/icons/Services.svg'
@@ -70,7 +71,9 @@ export default function Media() {
         <p className="media-intro__kicker">Welcome to our Social Media Arm</p>
         <h1 className="media-intro__title">QPIC Media</h1>
       </section>
-
+      <div className="media-intro__union-wrapper">
+          <img src={union} alt=""  className="media-intro__union" aria-hidden="true" />
+      </div>
       <section className="section">
         <div className="container">
           <p className="media-subtitle reveal">
@@ -239,10 +242,10 @@ export default function Media() {
       </section>
 
       {/* FREE SOCIAL AUDIT — reuses shared ContactForm */}
-      <section className="section" id="contact">
+      <section className="" id="contact">
         <div className="container">
           <h2 className="section-title-production media-audit-title reveal">Free Social Audit</h2>
-          <div className="reveal">
+          <div className="reveal media-contact">
             <ContactForm />
           </div>
         </div>
