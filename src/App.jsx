@@ -14,7 +14,9 @@ export default function App() {
 
   return (
     <div className="app">
-      <Navbar onContactClick={() => setPopupOpen(true)} />
+      <Navbar onContactClick={() => setPopupOpen(true)}
+       isProduction={location.pathname === '/productions'}
+       />
 
       <main key={location.pathname}>
         <Routes location={location}>

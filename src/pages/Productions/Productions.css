@@ -3,6 +3,38 @@
   background: #0f1014;
   color: #fff;
 }
+.navbar__logo--production {
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.navbar__logo--production::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+  transform: skewX(-20deg);
+  animation: logo-glass-shine 3.5s infinite;
+  pointer-events: none;
+}
+
+@keyframes logo-glass-shine {
+  0% { left: -120%; }
+  55%, 100% { left: 160%; }
+}
 
 .production-contact { padding-bottom: 80px; }
 

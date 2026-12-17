@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { NavLink, useLocation } from 'react-router-dom'
+import { NavLink, useLocation, useNavigate  } from 'react-router-dom'
 import './Navbar.css'
 
 // =====================================================
@@ -44,7 +44,8 @@ const links = [
 ]
 
 
-export default function Navbar({ onContactClick }) {
+export default function Navbar({ onContactClick, isProduction}) {
+  const navigate = useNavigate()
   const location = useLocation()
 
   const [menuOpen, setMenuOpen] = useState(false)
@@ -287,8 +288,11 @@ export default function Navbar({ onContactClick }) {
         {/* =================================================
             LOGO
         ================================================= */}
-
-        <div className="navbar__logo">
+        <div className={`navbar__logo ${isProduction ? 'navbar__logo--production' : ''}`}
+          onClick={() => navigate('/')}
+          role="button"
+          tabIndex={0}
+        >
           QPIC STUDIO
         </div>
 
