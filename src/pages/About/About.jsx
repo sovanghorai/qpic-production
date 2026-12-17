@@ -106,33 +106,30 @@ export default function About() {
           </p>
         </div>
       </section>
-
+      
       {/* TRUSTED BRANDS */}
       <section className="section">
         <div className="container">
-          <h2 className="section-title-production reveal" style={{ marginBottom: 48 }}>
+          <h2
+            className="section-title-production reveal"
+            style={{ marginBottom: 48 }}
+          >
             Our Trusted Brands
           </h2>
 
-          <div
-            className="brand-panel reveal"
-            onPointerMove={(event) => {
-              const rect = event.currentTarget.getBoundingClientRect();
-
-              const x = ((event.clientX - rect.left) / rect.width) * 100;
-              const y = ((event.clientY - rect.top) / rect.height) * 100;
-
-              event.currentTarget.style.setProperty('--pointer-x', `${x}%`);
-              event.currentTarget.style.setProperty('--pointer-y', `${y}%`);
-            }}
-          >
+          <div className="brand-panel reveal">
+            {/* Animated Background Blobs */}
             <div className="brand-panel__blob brand-panel__blob--red" />
             <div className="brand-panel__blob brand-panel__blob--blue" />
 
             <div className="brand-grid">
               {brandLogos.map((logo, i) => (
                 <div className="brand-grid__cell" key={i}>
-                  <img src={logo} alt="Trusted brand logo" loading="lazy" />
+                  <img
+                    src={logo}
+                    alt="Trusted brand logo"
+                    loading="lazy"
+                  />
                 </div>
               ))}
             </div>
@@ -158,6 +155,7 @@ export default function About() {
           </p>
         </div>
       </section>
+
 
       {/* CONTACT — reuses the shared ContactForm component */}
       <section className="section" id="contact">

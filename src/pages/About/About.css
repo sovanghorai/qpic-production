@@ -281,12 +281,9 @@
   max-width: 1200px;
   margin: 0 auto;
 }
-
 /* ===== Trusted Brands ===== */
-.brand-panel {
-  --pointer-x: 25%;
-  --pointer-y: 50%;
 
+.brand-panel {
   position: relative;
   overflow: hidden;
   isolation: isolate;
@@ -304,6 +301,7 @@
     );
 }
 
+/* Inner Glass Effect */
 .brand-panel::after {
   content: '';
   position: absolute;
@@ -314,46 +312,98 @@
   z-index: 2;
 }
 
+/* Animated Background Blobs */
 .brand-panel__blob {
   position: absolute;
-  width: 42%;
+  width: 45%;
   aspect-ratio: 1;
   border-radius: 50%;
-
   filter: blur(100px);
-  opacity: 0.38;
-
+  opacity: 0.42;
   pointer-events: none;
   z-index: 0;
-
-  transform: translate(-50%, -50%);
-  transition:
-    left 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    top 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
 
+/* RED BLOB - Left to Right */
 .brand-panel__blob--red {
-  background: rgba(221, 0, 0, 0.45);
+  background: rgba(221, 0, 0, 0.55);
 
-  left: var(--pointer-x);
-  top: var(--pointer-y);
+  top: 10%;
+  left: 0%;
+
+  animation: redBlobMovement 12s ease-in-out infinite alternate;
 }
 
+/* BLUE BLOB - Right to Left */
 .brand-panel__blob--blue {
-  background: rgba(0, 7, 221, 0.57);
-  top: 0;
-  right: -18%;
+  background: rgba(0, 7, 221, 0.58);
+
+  top: 35%;
+  right: 0%;
+
+  animation: blueBlobMovement 15s ease-in-out infinite alternate;
 }
 
+/* Red Animation */
+@keyframes redBlobMovement {
+  0% {
+    transform: translate(0%, 0%);
+  }
+
+  25% {
+    transform: translate(65%, 35%);
+  }
+
+  50% {
+    transform: translate(120%, -10%);
+  }
+
+  75% {
+    transform: translate(65%, 45%);
+  }
+
+  100% {
+    transform: translate(0%, 10%);
+  }
+}
+
+/* Blue Animation */
+@keyframes blueBlobMovement {
+  0% {
+    transform: translate(0%, 0%);
+  }
+
+  25% {
+    transform: translate(-65%, -35%);
+  }
+
+  50% {
+    transform: translate(-120%, 10%);
+  }
+
+  75% {
+    transform: translate(-65%, -45%);
+  }
+
+  100% {
+    transform: translate(0%, -10%);
+  }
+}
+
+/* Brand Grid */
 .brand-grid {
   position: relative;
   z-index: 1;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  padding: clamp(24px, 3.9vw, 75px)
-           clamp(20px, 3.75vw, 72px);
+
+  padding:
+    clamp(24px, 3.9vw, 75px)
+    clamp(20px, 3.75vw, 72px);
 }
 
+/* Individual Logo Cell */
 .brand-grid__cell {
   aspect-ratio: 514 / 257;
 
@@ -369,8 +419,10 @@
   overflow: visible;
 }
 
+/* Brand Logo */
 .brand-grid__cell img {
   display: block;
+
   width: 100%;
   height: 100%;
 
@@ -381,64 +433,104 @@
     opacity 0.3s ease,
     transform 0.3s ease;
 }
+
 .brand-grid__cell img:hover {
   opacity: 1;
   transform: scale(1.06);
 }
 
-
+/* Industry Description */
 .about-industries {
   max-width: 1200px;
   margin: 40px auto 0;
   text-align: left;
 }
 
+/* Tablet */
 @media (max-width: 1024px) {
   .about-team__grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
   .brand-grid {
     grid-template-columns: repeat(3, 1fr);
   }
+
   .brand-panel {
     border-radius: 50px;
   }
+
+  .brand-panel__blob {
+    width: 55%;
+    filter: blur(85px);
+  }
 }
 
+/* Mobile */
 @media (max-width: 767px) {
   .about-hero {
     margin-top: var(--nav-overlay-mobile, -168px);
     padding-top: clamp(150px, 42vw, 220px);
     gap: 52px;
-    
   }
+
   .about-team__grid {
     grid-template-columns: 1fr 1fr;
     gap: 16px;
   }
+
   .brand-grid {
     grid-template-columns: repeat(2, 1fr);
+    padding: 25px 16px;
   }
+
+  .brand-panel {
+    border-radius: 35px;
+    border-width: 6px;
+  }
+
+  .brand-panel__blob {
+    width: 75%;
+    filter: blur(65px);
+    opacity: 0.35;
+  }
+
   .about-industries {
     text-align: center;
   }
+
   .team-card__name {
     gap: 2px;
-    font-size : 1rem;
+    font-size: 1rem;
   }
+
   .team-card__role {
     font-size: 0.8rem;
   }
+
   .team-card__socials {
     padding: 8px 14px;
-    gap : 10px;
+    gap: 10px;
     font-size: 0.8rem;
   }
+
   .team-card__socials img {
     width: 18px;
     height: 18px;
   }
-  .team-card__overlay{
+
+  .team-card__overlay {
     gap: 9px;
+  }
+}
+
+/* Accessibility: Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .brand-panel__blob {
+    animation: none !important;
+  }
+
+  .brand-grid__cell img {
+    transition: none;
   }
 }
